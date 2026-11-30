@@ -1,6 +1,6 @@
 # CLAUDE.md — Krama
 
-**Version:** 1.3 · **Date:** 2026-11-30
+**Version:** 1.4 · **Date:** 2026-11-30
 **Scope:** how Claude participates in this repository. Behaviour only.
 
 This file governs interaction. It does not define Krama and it does not define the coding standards.
@@ -187,8 +187,8 @@ watching it get tracked.
 - **Cite by number.** `spec §7.3`, `STYLE.md §9.1`, `D-014`. A claim with a reference is falsifiable.
 - **Do not invent a convention** for anything `STYLE.md` §13 defers or spec §13 leaves open. Raise
   it instead. Those two lists are deliberate holes, not oversights.
-- **Milestone-1 restrictions live in the type checker, not the grammar** (D-018). Do not propose
-  grammar changes that enforce them.
+- **The grammar grows each milestone** (D-051). Do not propose grammar for a construct ahead of
+  the milestone that brings it, or a checker-side gate for one the grammar does not have.
 - **Flag drift between documents; do not silently pick a side.**
 - **When a real alternative was weighed, propose a decision entry** using the template. Never
   edit a `Decided` entry in place — supersede it.

@@ -42,7 +42,7 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-015 | Trap on integer division faults | Decided | 05 |
 | D-016 | `@` prefix denotes the intrinsic namespace | Decided | 05 |
 | D-017 | Single unary minus, not recursive | Decided | 06 |
-| D-018 | Milestone restrictions live in the checker, not the grammar | Decided | 06 |
+| D-018 | Milestone restrictions live in the checker, not the grammar | Superseded by D-051 | 06 |
 | D-019 | Transpiler source targets C23 | Decided | 07 |
 | D-020 | Emitted C standard | Deferred | 07 |
 | D-021 | String interning for identifiers | Deferred | 07 |
@@ -75,6 +75,7 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-048 | Milestone 1 is descoped; the spec is built, not designed up front | Decided | A-02 |
 | D-049 | Two principle sets: the language's in the spec, the design's in the decisions index | Decided | A-02, 25 |
 | D-050 | Tests compare the emitted C text, and the emitted C must compile | Decided | A-02 |
+| D-051 | The grammar grows each milestone | Decided | A-02 |
 
 **Status values:** `Decided` · `Deferred` · `Superseded by D-###` · `Clobbered by D-###` · `Reopened`
 
