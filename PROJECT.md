@@ -10,28 +10,27 @@
 **Milestone:** 1 single `main`, three scalar types, arithmetic, `@print` — to be descoped (see
 Next up)
 
-**Working on:** `tool/commit-hook`, step 6 — the `pre-push` hook, in Python under `tools/hooks/`
-(STYLE.md §3.1), written by the programmer. `commit-msg` is complete for steps 1–5 (`441d65c`,
-`krama-notes-23`). `pre-push` refuses outgoing `wip`, `fixup!`, `squash!` and `amend!` subjects,
-over the commits reachable from the local SHA and from none of the remote's tracking refs.
-`ground-up` is merged
+**Working on:** `tool/commit-hook` — done, waiting to merge. Both hooks are built in Python under
+`tools/hooks/`, written by the programmer: `commit-msg` (`krama-notes-23`) and `pre-push`
+(`krama-notes-24`, D-045). Reviewed in r001–r004; #23 is closed, and #24, #25 and #26 close when the
+branch reaches `main`. A new clone wires the hooks with the README's *Setup*. `ground-up` is merged
 
 **Blocked on:** -
 
 **Last green:** 39/39 unit tests passing under `make check`, clean under the §12 flags and under
 `-fsanitize=address,undefined -fno-sanitize-recover=undefined`. The harness is not in the gate
 
-**Next up:** `pre-push` pseudocode — the stdin loop, the four fields, the deletion skip, the
-outgoing range and the subject check. Before the merge: r003 for everything after `0380a11`, and
-the close-out edits in `krama-notes-23` §14. Still to confirm from the `ground-up` merge: the
-D-041 issue shows `closed`; the remote branch is deleted; r001's #17–#20 are closed (the
-comma-listed `Closes:` closed only #16, `aside-notes-06`).
+**Next up:** Merge `tool/commit-hook` into `main` with `--no-ff`, labelled
+`tool/commit-hook: <subject>` — `commit-msg` checks its own branch's merge label. After pushing
+`main`: #24, #25 and #26 show `closed`, not `referenced`; delete the remote branch. Still to confirm
+from the `ground-up` merge: the D-041 issue shows `closed`; the remote branch is deleted; r001's
+#17–#20 are closed (the comma-listed `Closes:` closed only #16, `aside-notes-06`).
 
 **Paused packet:** `git/remote-tracking` (score 5) — the lab in `learn/git/remote-tracking/README.md`,
 accepted 2026-10-21 and put on hold 2026-10-23. Nothing waits on it now that D-041 answered Rule 4's
 scope; it conflicts with `portability/portability-layers` (open) under the one-active-packet limit
-(CLAUDE.md §8.7). `git/reachability` (score 3, queued 2026-11-11) sits underneath it and is the
-cheaper one to take first. The rest of the track is in `learn/README.md`.
+(CLAUDE.md §8.7). `git/reachability` (queued, rescored 3 → 5 on 2026-11-30 by the `pre-push` work)
+sits underneath it. The rest of the track is in `learn/README.md`.
 
 Then, after `tool/commit-hook`:
 
@@ -41,6 +40,8 @@ Then, after `tool/commit-hook`:
   runner (`krama-notes-20` Appendix A.3), and Makefile part B wiring the harness into `check`.
 - **`m1/fatal-cleanup`** — the `KRM_FATAL_*` rename and the macro-prefix convention. Its arena-OOM
   item goes with the cull.
+- **DECISIONS.md's layout** — at 105 KB it is too large for Claude to mirror whole; a ledger plus
+  one file per entry was discussed, not decided (`krama-notes-24` §7).
 
 **Deliberately incomplete** —
 
@@ -54,7 +55,7 @@ Then, after `tool/commit-hook`:
 | `tests/unit_tests/test_arena.c` — test 2 capacity check | Compares against the initial capacity, not the current one | Passes regardless of cursor movement. Left until the milestone 2 arena revision (D-027, D-028) rewrites the fixture anyway |
 | `Makefile` — `make test` | Builds the test binary, does not run it | `check` runs the binary directly meanwhile. Revisit when the `.krm`/`.expected` pairs land and `test` gains a runner |
 | `tests/` — output volume | Full per-assertion output on every run | A quiet mode reducing a pass to `N / Total Passed` would make a full gate run read as a short checklist. Cosmetic until the corpus grows |
-| Hooks — `pre-commit`, `pre-push` | `commit-msg` is built (`tools/hooks/commit-msg`); `pre-push` is in progress on `tool/commit-hook`; `pre-commit` is absent | COMMITS.md carries the intended shape. `pre-commit` waits until the other two are habitual |
+| Hooks — `pre-commit` | Absent. `commit-msg` and `pre-push` are built | COMMITS.md *Notes — deferred* carries the intended shape: build and format check only. Waits until the other two are habitual |
 | `tests/unit_tests/test_arena.c` - `CHECK` macro | Potentially could be a function wrapped in a macro | Per STYLE.md's §8.4 a macro should only be used for the listed use cases, the `CHECK` macro can effectively be replaced by a function, deferring this till the next unit test as at that point it's possible `CHECK` would move to its own file |
 | `src/main.c` — argument contract | **Untested.** The harness validates manifests but has no runner, no fixtures, and is not in `make check`; commit 4's one-commit window stays open | The harness-remainder branch, after the descope. The fixtures need the new syntax |
 | `tests/harness/kramat.py` — header parser | Light: no enum scoping, no rejection of unknown lines inside the enum, no trailing comments. A misspelled enumerator compiles and silently shifts later values | Closed by the `--dump-exit-codes` cross-check, #21 (D-039). `exit_codes.h`'s header comment states the format rules meanwhile |
@@ -63,6 +64,8 @@ Then, after `tool/commit-hook`:
 | `tests/harness/kramat.py` — stdout | Unchecked under `expected = "#none"`, and `main` still dumps the file | stdout gets real coverage with `.expected` files; the dump goes with the lexer (`krama-notes-18` §7.4) |
 | `tools/hooks/commit-msg` — `fixup!`, `squash!`, `amend!` | Rejected: the structural check does not know the prefixes, though COMMITS.md Rule 3 recommends `--fixup` with `--autosquash`. Use `--no-verify` for the marker commit, or plain `rebase -i` | Accept the three as local-only markers, like `wip`, when the workflow first needs them; `pre-push` refuses them either way |
 | `tools/hooks/commit-msg` — `Revert "…"` | Rejected: COMMITS.md states no rule for reverts | Decide the subject form, and whether git's own is kept, when the first revert is needed |
+| `tools/hooks/commit-msg` — type and scope lists | Hard-coded copies of COMMITS.md's *Types* and *Scopes*, kept in step by hand | Move to a TOML file read with `tomllib` once the descope trims the scopes (`krama-notes-23` §5) |
+| `tools/hooks/commit-msg` — cleanup it cannot see | Mirrors git's default cleanup only: an explicit `--cleanup`, `commit.cleanup`, `core.commentChar` / `commentString` (including `auto`), and an exported `GIT_EDITOR=:` can make git keep or strip lines the hook judged otherwise | Handle each when it is first used |
 
 ---
 
@@ -846,6 +849,76 @@ open — the one-active-detour conflict is unresolved. The alignment exercise is
 
 **Note for next session.** The one-active-packet conflict between `remote-tracking` (paused) and
 `portability-layers` (open) is still unresolved. The alignment packet is still untouched.
+
+---
+
+### 2026-11-09 → 2026-11-30 — `tool/commit-hook`: the `commit-msg` and `pre-push` hooks
+
+**Did.**
+
+1. `commit-msg` in five steps (`krama-notes-23`): the subject found the way git's cleanup finds it,
+   the 50/72 lengths, the commit kind from `MERGE_HEAD`, types and scopes checked against
+   COMMITS.md's closed vocabulary, merge labels checked for shape and identity, `wip` as a type.
+2. `pre-push` (`krama-notes-24`): for each ref, the commits reachable from the local SHA and from
+   none of the remote's tracking refs, refused if any subject starts `wip`, `fixup!`, `squash!` or
+   `amend!`; a listing that fails refuses the push. Recorded as **D-045**, with **D-044** (the
+   repository `ruff.toml`) earlier on the branch.
+3. Four reviews run in scratch repositories with a bare remote: r001 filed #23–#25, r002 and r004
+   were clean, r003 filed #26 (a remote path with a space let a `wip` through). All fixed.
+4. COMMITS.md gained tool branches, the `wip` type, and the hook rules moved into *Format* and
+   *Pushing*; the README gained *Setup*; STYLE.md 1.8 and 1.9; the review layout became
+   `docs/review/<branch>/`.
+
+**Worked.**
+
+1. **One closed vocabulary over many symptom checks.** `0380a11` replaced the uppercase, underscore
+   and digit checks with a membership test against *Scopes* and closed the whole class, including
+   inputs nobody had listed.
+2. **Predict, then run.** Printing `argv` and stdin before writing the loop, and predicting each
+   field first, found the full ref names, the live remote sha and the null OID before any code
+   depended on them.
+3. **Reviews that run the hook.** Every claim in r002–r004 was an executed input. That found the one
+   real defect in `pre-push` and both of Claude's wrong claims.
+4. **Keeping each hook to one job.** Refusing the allowlist kept `pre-push` from becoming a second
+   copy of `commit-msg`'s rules.
+
+**Didn't.**
+
+1. **C for the hooks** — a compiled hook needs a build step, and an unbuilt hook is skipped
+   silently.
+2. **`main..local` as the outgoing range** — it misses commits whenever local `main` is ahead.
+3. **The stdin remote sha as the range's lower bound** — one ref only, and zeros on a new branch.
+4. **A type allowlist in `pre-push`**, **case-insensitive markers**, and **`make check` in the
+   hook** — D-045, D-041.
+5. **`MERGE_MSG` and `--no-merged`** for the merge checks — the first is written by a conflicted
+   cherry-pick too; the second proves only that some unmerged branch exists.
+
+**Friction.**
+
+1. **The motivating case is on `main` for good:** `Merge branch 'ground-up' ground-up: …`, git's
+   default line glued to the real subject, and two untyped commits before it.
+2. **Silent stale writes.** Three writes to disk reported success and left old content, until files
+   were sent once, from a fresh path, and read back. Now in the project instructions.
+3. **Reachability.** A branch was modelled as a container of commits, then the walk was read from
+   parent to child, then the stdin remote sha was mixed with the tracking refs. Scored 3, now 5.
+4. **Contracts of small calls.** `$` matching before a trailing newline, `"".split("\n")` being
+   `['']`, `rstrip` on the whole output changing only the last line, and a command built by
+   splitting a string. Each was found by running it.
+5. **"Ready" before it was committed**, twice, and once with a `wip:` commit on top that the hook
+   itself then refused. A squash also ran into an already-pushed commit before being backed out.
+6. **Claude was wrong four times:** two crash predictions from a stale copy, `fullmatch` said not to
+   depend on `rstrip`, a remote said unable to hold a space, and a tree tag said to make `rev-list`
+   fail. All caught by evidence.
+
+**Stubbed.** Two new rows in *Deliberately incomplete*: `commit-msg`'s type and scope lists are
+hard-coded, and it cannot see cleanup settings beyond git's default. `fixup!`, `squash!`, `amend!`
+and `Revert "…"` stay rejected by `commit-msg`. The *Hooks* row now covers `pre-commit` only.
+
+**Next.**
+
+1. Merge `tool/commit-hook` with `--no-ff`; check #24–#26 show `closed`; delete the remote branch.
+2. The M1 descope, the harness remainder and `m1/fatal-cleanup`.
+3. Decide DECISIONS.md's layout before it grows further.
 
 ---
 
