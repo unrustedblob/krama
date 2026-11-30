@@ -9,6 +9,16 @@ place.
 
 **IDs** are permanent and never reused. `D-###` in commit messages and code comments points here.
 
+## Design principles
+
+How Krama is decided (D-049). Grown only as milestones earn entries.
+
+1. Follow the straight and narrow until a real fork.
+2. A construct is added only when a real need calls for it.
+3. When in doubt, prior art first — good and bad.
+4. Every construct starts dogmatic and may be relaxed to pragmatic. Relaxing pragmatic to
+   permissive needs a record that justifies it. A relaxation must not reinterpret a valid program.
+
 ---
 
 ## Index
@@ -62,6 +72,9 @@ place.
 | D-045 | `pre-push` refuses local-only markers and checks nothing else | Decided | 24 |
 | D-046 | Decisions live one per file, indexed by a hand-kept README | Decided | 26 |
 | D-047 | A new status, `Clobbered by D-###`, for decisions taken out of scope | Decided | A-02 |
+| D-048 | Milestone 1 is descoped; the spec is built, not designed up front | Decided | A-02 |
+| D-049 | Two principle sets: the language's in the spec, the design's in the decisions index | Decided | A-02, 25 |
+| D-050 | Tests compare the emitted C text, and the emitted C must compile | Decided | A-02 |
 
 **Status values:** `Decided` · `Deferred` · `Superseded by D-###` · `Clobbered by D-###` · `Reopened`
 
