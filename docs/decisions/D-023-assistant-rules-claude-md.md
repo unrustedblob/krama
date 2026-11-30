@@ -24,8 +24,8 @@ sessions, not the decisions that feed them.
   attractive: the file would work standing alone, with no assumption about what else got read.
   Rejected because two documents asserting the same rule diverge on the first amendment to either,
   and the divergence is found by whoever follows the stale copy. This is the failure the precedence
-  clause at the top of this file already exists to prevent; adding a fifth authority would make that
-  clause harder to state, not easier.
+  clause at the top of `docs/decisions/README.md` already exists to prevent; adding a fifth
+  authority would make that clause harder to state, not easier.
 - *A blanket prohibition on generated code with no override.* Cannot be eroded, which is its whole
   merit. Rejected because a rule with no relief valve is abandoned wholesale under pressure rather
   than suspended for one response — and the abandonment is silent, where a `/BURNOUT` is a legible

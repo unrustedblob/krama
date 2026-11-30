@@ -1,10 +1,10 @@
 # Krama — C Coding Standards
 
-**Version:** 1.9 · **Date:** 2026-11-30
+**Version:** 1.10 · **Date:** 2026-11-30
 **Status:** Final for milestone 1. Amend by addition when a rule is actually needed.
 **Target standard:** C23 (`-std=c23`, pinned)
 
-Rules only. Rationale for individual decisions lives in `DECISIONS.md`; language rules live in
+Rules only. Rationale for individual decisions lives in `docs/decisions/`; language rules live in
 `spec/krama-spec-v1.md`.
 
 These rules govern the C in this repository. Python, used only for test and doc tooling, is covered
@@ -183,7 +183,7 @@ ruff.toml          Python lint and format settings — see §13
 src/               all sources and headers, flat
 tests/             .krm / .expected pairs and the driver
 spec/              language and transpiler specification
-docs/              session notes, DECISIONS.md, STYLE.md, COMMITS.md
+docs/              discussion notes, decisions, reviews, quick-ref, STYLE.md, COMMITS.md
 tools/             scripts supporting the docs and build — stdlib only
 learn/             the /ground-up track: topic and packet folders, README.md ledger — see D-042
 build/             object files and binaries — gitignored
@@ -452,7 +452,7 @@ It guards the type, not the call site: it will catch the struct growing past the
 large struct being returned by value elsewhere. That is the right place for it — the fix is either
 to shrink the type or to change its convention.
 
-See `DECISIONS.md` D-019 on the C standard target.
+See D-019 on the C standard target.
 
 ### 6.5 `const` on struct pointers is shallow
 
@@ -587,7 +587,7 @@ When writing one: parenthesise the body and every parameter use; evaluate each p
 once, or state in the comment that it does not. `SCREAMING_SNAKE` (§2) is what tells the call site
 it is not a function — do not spend that signal on a macro that had no need of it.
 
-See `DECISIONS.md` D-022.
+See D-022.
 
 ---
 

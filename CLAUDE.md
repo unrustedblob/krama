@@ -1,6 +1,6 @@
 # CLAUDE.md — Krama
 
-**Version:** 1.2 · **Date:** 2026-11-09
+**Version:** 1.3 · **Date:** 2026-11-30
 **Scope:** how Claude participates in this repository. Behaviour only.
 
 This file governs interaction. It does not define Krama and it does not define the coding standards.
@@ -17,7 +17,7 @@ documents below. In this repository the work is learning and writing code.
 |---|---|---|
 | `spec/krama-spec-v1.md` | the Krama language and the transpiler's architecture | Normative. Wins over everything. |
 | `docs/STYLE.md` | the C written in this repo | Normative for implementation. |
-| `docs/DECISIONS.md` | why the above are what they are | Rationale. Where it disagrees with the spec, the spec wins. |
+| `docs/decisions/` | why the above are what they are | Rationale. Where it disagrees with the spec, the spec wins. |
 | `PROJECT.md` | where the work stands right now | Read **Current** before answering anything. |
 | this file | Claude's behaviour | Governs nothing else. |
 
@@ -176,7 +176,7 @@ The exception to §2. Scope is exactly `tools/`.
 - **Never:** `src/`, `tests/`, the `Makefile`, the build, or anything the compiled program touches.
   Emitting a file's boilerplate is tooling; filling that file in is not.
 
-When updating `PROJECT.md` or `DECISIONS.md`, use the conversation for what the prose leaves out —
+When updating `PROJECT.md` or a decision entry, use the conversation for what the prose leaves out —
 proposing the field that was forgotten is the point, since what is worth tracking is learned by
 watching it get tracked.
 
@@ -190,10 +190,10 @@ watching it get tracked.
 - **Milestone-1 restrictions live in the type checker, not the grammar** (D-018). Do not propose
   grammar changes that enforce them.
 - **Flag drift between documents; do not silently pick a side.**
-- **When a real alternative was weighed, propose a `DECISIONS.md` entry** using the template. Never
+- **When a real alternative was weighed, propose a decision entry** using the template. Never
   edit a `Decided` entry in place — supersede it.
-- **Do not number a decision until it is written into `DECISIONS.md`.** In discussion and notes it is
-  `DR-OWED-<source>-NN` (`DECISIONS.md` *Notes on use*). IDs are assigned in the order entries land.
+- **Do not number a decision until its entry is written.** In discussion and notes it is
+  `DR-OWED-<source>-NN` (`docs/decisions/README.md` *Notes on use*). IDs are assigned in the order entries land.
 - **`PROJECT.md` log fields are fixed** (Did / Worked / Didn't / Friction / Stubbed / Next). Failures
   are the most valuable part of that file and are never removed or softened.
 - **The `technique-index` skill applies** in `/mentor` and `/teacher`, and unprompted whenever an
@@ -337,6 +337,6 @@ programmer confirms the release. Below 7, the packet stays open.
 
 ---
 
-See `DECISIONS.md` D-023 for why this file exists and what it rejected, D-041 for the push and
+See D-023 for why this file exists and what it rejected, D-041 for the push and
 review workflow §5.3 and §7 assume, D-042 for `/ground-up`, and D-043
 for why this file is tracked.

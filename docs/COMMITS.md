@@ -92,7 +92,7 @@ The hooks run only once wired into a clone — see the README's *Setup*.
 | `fix` | Corrects wrong behavior |
 | `refactor` | Restructures without changing behavior |
 | `test` | Adds or changes tests only |
-| `docs` | Spec, README, PROJECT.md, DECISIONS.md, CLAUDE.md, comments |
+| `docs` | Spec, README, PROJECT.md, decision entries, CLAUDE.md, comments |
 | `build` | Makefile, compiler flags, hooks, tooling |
 | `perf` | Measured performance change — not speculative |
 | `chore` | Housekeeping with no source effect (.gitignore, file moves) |
@@ -150,7 +150,7 @@ Closes: #13
 
 | Trailer | Meaning | Effect on GitHub |
 |---|---|---|
-| `Refs: D-###` | Implementation choice traces back to a `DECISIONS.md` entry | none |
+| `Refs: D-###` | Implementation choice traces back to a decision entry | none |
 | `Refs: #N` | Commit is *part of* the work on an issue | links the commit to the issue |
 | `Closes: #N` | Commit *finishes* the issue | links, and closes the issue when the commit reaches the default branch (`main`) on GitHub |
 
@@ -273,7 +273,7 @@ A branch merges into `main` only when all of these hold, in this order:
    `git diff main...<branch>` (three dots — everything the branch changed since it left `main`) is
    the whole of what is merging.
 3. **The stage's goal is complete.** A half-built stage can pass every check.
-4. **Records updated.** `PROJECT.md` log entry; `DECISIONS.md` if anything was decided.
+4. **Records updated.** `PROJECT.md` log entry; a decision entry if anything was decided.
 
 ### Merge commit
 

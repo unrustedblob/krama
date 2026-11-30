@@ -12,8 +12,8 @@
 scalar types, arithmetic, `@print`) goes with it
 
 **Working on:** `m1/descope`, cut from `main` at `ac5a69c`, the `tool/commit-hook` merge (#24–#26
-closed, remote branch deleted). One branch, many commits: the descope records and their DECISIONS.md
-entries (DR-OWED-A02-01 … -06, DR-OWED-25-01 … -08), DECISIONS.md's layout, the arena cull, spec v2
+closed, remote branch deleted). One branch, many commits: the descope records and their decision
+entries (DR-OWED-A02-01 … -06, DR-OWED-25-01 … -08), the arena cull, spec v2
 with the new syntax, and the STYLE.md pass. The layout otherwise stays as it is; `story/` is dropped
 (DR-OWED-25-07)
 
@@ -921,7 +921,7 @@ and `Revert "…"` stay rejected by `commit-msg`. The *Hooks* row now covers `pr
 
 ## Conventions
 
-- **Dates, not session numbers**, in the log. Session numbers live in `DECISIONS.md`.
+- **Dates, not session numbers**, in the log. Session numbers live in the decision entries.
 - **Reference decision IDs** where relevant: "chose flat array over linked list here, follows D-003."
 - **Do not delete failures.** A dead end that took three hours is worth more in this file than the
   fix that eventually worked — the fix is in the code, the dead end is not recoverable from
