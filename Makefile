@@ -78,8 +78,9 @@ fmt:
 fmt_check:
 	@clang-format --dry-run --Werror $(FMT_FILES)
 
-# TODO: Run the sanitized build once the harness is in
-check: fmt_check all test san_build
-	$(TEST_TARGET)
+# TODO:
+#   1. Run the sanitized build once the harness is in
+#   2. Run the unti tests once they're in (target test), removed per D-052
+check: fmt_check all san_build
 
 -include $(OBJS:.o=.d) $(SAN_OBJS:.o=.d) $(TEST_OBJS:.o=.d)
