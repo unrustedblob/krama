@@ -1,0 +1,110 @@
+# Krama — Decisions Index
+
+Rationale record. The **specification** (`krama-spec-v1.md`) says what Krama *is*; this document says
+why, what was rejected, and when to reopen.
+
+**Precedence:** where this document and the spec disagree, **the spec wins**. If a decision changes,
+edit the spec *and* add a new entry here that supersedes the old one. Never edit a decided entry in
+place.
+
+**IDs** are permanent and never reused. `D-###` in commit messages and code comments points here.
+
+---
+
+## Index
+
+| ID | Decision | Status | Session |
+|---|---|---|---|
+| D-001 | Transpile to C, not to machine code or IR | Decided | 01 |
+| D-002 | Build an AST rather than syntax-directed translation | Decided | 01 |
+| D-003 | Arena allocator for the AST | Decided | 01 |
+| D-004 | String slices into one source buffer | Decided | 01 |
+| D-005 | Spans on every token | Decided | 01 |
+| D-006 | Verification scope: semantics + interpreter + properties | Decided | 01 |
+| D-007 | No implicit conversion anywhere | Decided | 02 |
+| D-008 | Type-directed `@print`, not fixed format specifiers | Decided | 02 |
+| D-009 | Cascading recursive descent over Pratt | Decided | 02 |
+| D-010 | Iterative EBNF plus a separate associativity table | Decided | 02 |
+| D-011 | Fixed-width types, defined by spec not host | Decided | 03 |
+| D-012 | `#` line comments | Decided | 04 |
+| D-013 | `/` has no integer signature | Decided | 04 |
+| D-014 | Euclidean division for `//` and `%` | Decided | 05 |
+| D-015 | Trap on integer division faults | Decided | 05 |
+| D-016 | `@` prefix denotes the intrinsic namespace | Decided | 05 |
+| D-017 | Single unary minus, not recursive | Decided | 06 |
+| D-018 | Milestone restrictions live in the checker, not the grammar | Decided | 06 |
+| D-019 | Transpiler source targets C23 | Decided | 07 |
+| D-020 | Emitted C standard | Deferred | 07 |
+| D-021 | String interning for identifiers | Deferred | 07 |
+| D-022 | Macros permitted for what only macros can do | Decided | 08 |
+| D-023 | Assistant interaction rules live in CLAUDE.md | Decided | 09 |
+| D-024 | Arena initial capacity is fixed, not caller-supplied | Decided | ## |
+| D-025 | `CHECK` stays a macro until the lexer tests land | Deferred | ## |
+| D-026 | `arena_reset` deferred past milestone 2 | Deferred | ## |
+| D-027 | Block header and buffer are separate allocations | Decided | ## |
+| D-028 | Pointer cursor with a `size_t` companion, not an offset | Decided | ## |
+| D-029 | Zero-size allocation requests abort | Decided | ## |
+| D-030 | Short-lived local branches, merged with `--no-ff` | Superseded by D-041 | ## |
+| D-031 | Commit scope is optional; issue numbers go in trailers only | Decided | ## |
+| D-032 | The language is named Krama; `.krm`, `kramac` | Decided | ## |
+| D-033 | Diagnostic sink is settled inside the lexer stage, not before it | Decided | 11 |
+| D-034 | Stop at the first lexical error | Decided | 11 |
+| D-035 | Exit codes are a small owned enum, not `errno` or `sysexits.h` | Decided | 13 |
+| D-036 | Test corpus is one manifest per stage, invocation explicit | Decided | 14 |
+| D-037 | Test driver is Python, standard library only | Decided | 14 |
+| D-038 | Transpiler targets POSIX.1-2008; emitted runtime stays ISO C | Decided | 16 |
+| D-039 | The harness parses `exit_codes.h` for its exit-code map | Decided | 18 |
+| D-040 | The test driver's minimum Python is 3.13 | Decided | 21 |
+| D-041 | Stage branches are pushed; pushed history is final; reviews are tracked as issues | Decided | 22 |
+| D-042 | `/ground-up`: a parallel learning track, assessed, outside the transpiler | Decided | A-01 |
+| D-043 | `CLAUDE.md` is tracked in the repository | Decided | A-01 |
+| D-044 | Python lint settings live in a repository `ruff.toml` | Decided | 23 |
+| D-045 | `pre-push` refuses local-only markers and checks nothing else | Decided | 24 |
+
+**Status values:** `Decided` · `Deferred` · `Superseded by D-###` · `Reopened`
+
+**Session** is the numbered discussion note the entry came from (`krama-notes-NN-*`).
+Entries before D-033 predate that convention and carry `##`.
+`A-NN` marks an entry that came from an aside note (`aside-notes-NN-*`) rather than a
+`krama-notes` session.
+
+---
+
+## Entries
+
+### D-0XX — [Template]
+
+**Status:** Decided · **Session:** ## · **Spec:** §#
+
+**Decided.** One or two sentences. What the rule now is.
+
+**Rejected.** Each alternative that was seriously considered, with its actual merit stated — not a
+strawman. If nothing was rejected, this was not a decision worth an entry.
+
+**Why.** The argument that settled it.
+
+**Consequences.** What this forces elsewhere. Downstream work created, constraints imposed on other
+components, things now unrepresentable.
+
+**Revisit if.** The condition that would justify reopening. If there is genuinely none, write
+"Permanent — reversing this is a breaking language change."
+
+**Reference.** Prior art, papers, or implementations. Optional.
+
+---
+
+## Notes on use
+
+- **Entries are append-only once `Decided`.** To change one, add a new entry and set the old one's
+  status to `Superseded by D-###`. The trail matters more than tidiness.
+- **Not everything needs an entry.** If there was no real alternative, it is a spec fact, not a
+  decision. Aim for entries where a reasonable person could have chosen otherwise.
+- **"Revisit if" is the field that earns its keep.** It converts a decision from permanent to
+  conditional, which most of them are. Spec §4.3 (`return` as block terminator) is a decision with
+  an explicit trigger — that trigger belongs here.
+- **Reference IDs from code** where a non-obvious implementation choice traces back to one:
+  `/* Euclidean adjustment, see D-014 */`.
+- **Owed decisions are not numbered.** A decision reached in discussion is `DR-OWED-<source>-NN`
+  until it is written here — `<source>` is its note (`22` for `krama-notes-22`, `A01` for
+  `aside-notes-01`). IDs are assigned in the order entries land, and the source note's owed table
+  then records the ID.
