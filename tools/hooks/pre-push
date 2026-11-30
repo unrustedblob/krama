@@ -42,7 +42,7 @@ errors: list[str] = []
 for local_ref, commit_hash, subject in outgoing:
     p = next((p for p in invalid_prefixes if subject.startswith(p)), None)
     if p is not None:
-        errors.append(f"In {local_ref} commit {commit_hash[:7]} {subject}, found '{p}''")
+        errors.append(f"In {local_ref} commit {commit_hash[:7]} {subject}, found '{p}'")
 
 if errors:
     errors.insert(0, f"{RED}[PushError]{RESET} Following issue(s) found in commit(s)")
