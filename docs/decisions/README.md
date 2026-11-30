@@ -60,6 +60,7 @@ place.
 | D-043 | `CLAUDE.md` is tracked in the repository | Decided | A-01 |
 | D-044 | Python lint settings live in a repository `ruff.toml` | Decided | 23 |
 | D-045 | `pre-push` refuses local-only markers and checks nothing else | Decided | 24 |
+| D-046 | Decisions live one per file, indexed by a hand-kept README | Decided | 26 |
 
 **Status values:** `Decided` · `Deferred` · `Superseded by D-###` · `Reopened`
 
