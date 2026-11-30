@@ -1,6 +1,6 @@
 # D-026 — `arena_reset` deferred past milestone 2
 
-**Status:** Deferred · **Session:** ## · **Spec:** n/a (implementation) — refines D-003
+**Status:** Clobbered by D-052 · **Session:** ## · **Spec:** n/a (implementation) — refines D-003
 
 **Deferred.** The arena has no reset operation. Nothing in milestone 1 reclaims arena memory early:
 the AST is allocated during parsing and read by the type checker, the code generator, and the

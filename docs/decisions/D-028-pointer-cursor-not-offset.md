@@ -1,6 +1,6 @@
 # D-028 — Pointer cursor with a `size_t` companion, not an offset
 
-**Status:** Decided · **Session:** ## · **Spec:** n/a (implementation) — refines D-003
+**Status:** Clobbered by D-052 · **Session:** ## · **Spec:** n/a (implementation) — refines D-003
 
 **Decided.** The arena tracks its position as an `unsigned char *cursor` into the current block,
 paired with a `size_t available`. Every decision — fit tests, padding — is arithmetic on

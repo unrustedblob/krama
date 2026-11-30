@@ -1,6 +1,6 @@
 # D-024 — Arena initial capacity is fixed, not caller-supplied
 
-**Status:** Decided · **Session:** ## · **Spec:** n/a (implementation) — refines D-003
+**Status:** Clobbered by D-052 · **Session:** ## · **Spec:** n/a (implementation) — refines D-003
 
 **Decided.** `arena_create` takes no capacity parameter — `struct Arena *arena_create(void)`. The
 arena always starts its first block at a fixed internal baseline (`BLOCK_INIT_CAP`) and grows by

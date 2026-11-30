@@ -1,6 +1,6 @@
 # D-027 — Block header and buffer are separate allocations
 
-**Status:** Decided · **Session:** ## · **Spec:** n/a (implementation) — refines D-003
+**Status:** Clobbered by D-052 · **Session:** ## · **Spec:** n/a (implementation) — refines D-003
 
 **Decided.** Each block costs two allocations: one for `struct Block_` and one for the buffer it
 describes, with the block holding a `buffer` pointer. The arena therefore performs `1 + 2N`

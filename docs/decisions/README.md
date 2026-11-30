@@ -27,7 +27,7 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 |---|---|---|---|
 | D-001 | Transpile to C, not to machine code or IR | Decided | 01 |
 | D-002 | Build an AST rather than syntax-directed translation | Decided | 01 |
-| D-003 | Arena allocator for the AST | Decided | 01 |
+| D-003 | Arena allocator for the AST | Clobbered by D-052 | 01 |
 | D-004 | String slices into one source buffer | Decided | 01 |
 | D-005 | Spans on every token | Decided | 01 |
 | D-006 | Verification scope: semantics + interpreter + properties | Decided | 01 |
@@ -48,12 +48,12 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-021 | String interning for identifiers | Deferred | 07 |
 | D-022 | Macros permitted for what only macros can do | Decided | 08 |
 | D-023 | Assistant interaction rules live in CLAUDE.md | Decided | 09 |
-| D-024 | Arena initial capacity is fixed, not caller-supplied | Decided | ## |
-| D-025 | `CHECK` stays a macro until the lexer tests land | Deferred | ## |
-| D-026 | `arena_reset` deferred past milestone 2 | Deferred | ## |
-| D-027 | Block header and buffer are separate allocations | Decided | ## |
-| D-028 | Pointer cursor with a `size_t` companion, not an offset | Decided | ## |
-| D-029 | Zero-size allocation requests abort | Decided | ## |
+| D-024 | Arena initial capacity is fixed, not caller-supplied | Clobbered by D-052 | ## |
+| D-025 | `CHECK` stays a macro until the lexer tests land | Clobbered by D-052 | ## |
+| D-026 | `arena_reset` deferred past milestone 2 | Clobbered by D-052 | ## |
+| D-027 | Block header and buffer are separate allocations | Clobbered by D-052 | ## |
+| D-028 | Pointer cursor with a `size_t` companion, not an offset | Clobbered by D-052 | ## |
+| D-029 | Zero-size allocation requests abort | Clobbered by D-052 | ## |
 | D-030 | Short-lived local branches, merged with `--no-ff` | Superseded by D-041 | ## |
 | D-031 | Commit scope is optional; issue numbers go in trailers only | Decided | ## |
 | D-032 | The language is named Krama; `.krm`, `kramac` | Decided | ## |
@@ -76,6 +76,7 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-049 | Two principle sets: the language's in the spec, the design's in the decisions index | Decided | A-02, 25 |
 | D-050 | Tests compare the emitted C text, and the emitted C must compile | Decided | A-02 |
 | D-051 | The grammar grows each milestone | Decided | A-02 |
+| D-052 | The arena is culled until something built needs it | Decided | A-04 |
 
 **Status values:** `Decided` · `Deferred` · `Superseded by D-###` · `Clobbered by D-###` · `Reopened`
 

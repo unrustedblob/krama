@@ -1,6 +1,6 @@
 # D-025 — `CHECK` stays a macro until the lexer tests land
 
-**Status:** Deferred · **Session:** ## · **Spec:** n/a (test suite) — STYLE.md §8.4
+**Status:** Clobbered by D-052 · **Session:** ## · **Spec:** n/a (test suite) — STYLE.md §8.4
 
 **Deferred.** `CHECK` in `tests/test_arena.c` remains a function-like macro. It does not currently do
 any of the five jobs STYLE.md §8.4 lists, so §8.4 as written says it should have been a function.

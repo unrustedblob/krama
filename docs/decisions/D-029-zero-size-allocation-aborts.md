@@ -1,6 +1,6 @@
 # D-029 — Zero-size allocation requests abort
 
-**Status:** Decided · **Session:** ## · **Spec:** n/a (implementation)
+**Status:** Clobbered by D-052 · **Session:** ## · **Spec:** n/a (implementation)
 
 **Decided.** `arena_alloc(arena, 0)` is a transpiler bug. It reports through `FATAL_PATH_ABORT`
 rather than returning. The precondition — `size` must be greater than zero — is documented in
