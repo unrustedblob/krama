@@ -61,8 +61,9 @@ place.
 | D-044 | Python lint settings live in a repository `ruff.toml` | Decided | 23 |
 | D-045 | `pre-push` refuses local-only markers and checks nothing else | Decided | 24 |
 | D-046 | Decisions live one per file, indexed by a hand-kept README | Decided | 26 |
+| D-047 | A new status, `Clobbered by D-###`, for decisions taken out of scope | Decided | A-02 |
 
-**Status values:** `Decided` · `Deferred` · `Superseded by D-###` · `Reopened`
+**Status values:** `Decided` · `Deferred` · `Superseded by D-###` · `Clobbered by D-###` · `Reopened`
 
 **Session** is the numbered discussion note the entry came from (`krama-notes-NN-*`).
 Entries before D-033 predate that convention and carry `##`.
@@ -109,3 +110,6 @@ components, things now unrepresentable.
   until it is written here — `<source>` is its note (`22` for `krama-notes-22`, `A01` for
   `aside-notes-01`). IDs are assigned in the order entries land, and the source note's owed table
   then records the ID.
+- **Owed decisions can lapse.** One that stops being relevant before it is written is struck in its
+  source note's owed table, not superseded or clobbered: it never had an entry. A `Decided` entry
+  still needs a supersede.
