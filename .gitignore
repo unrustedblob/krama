@@ -5,6 +5,7 @@ diffed
 build/*
 .refs/*
 .sparring/*
+.archive/*
 
 #repomix outputs
 *repomix*
