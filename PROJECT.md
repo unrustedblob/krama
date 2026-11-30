@@ -7,24 +7,25 @@
 
 ## Current
 
-**Milestone:** 1 single `main`, three scalar types, arithmetic, `@print` — to be descoped (see
-Next up)
+**Milestone:** 1 — being descoped on `m1/descope`. Until spec v2 lands, the new M1 is as recorded in
+`krama-notes-25`: one `fn main() i32:` with a `let` and a `return`. Spec v1's milestone (three
+scalar types, arithmetic, `@print`) goes with it
 
-**Working on:** `tool/commit-hook` — done, waiting to merge. Both hooks are built in Python under
-`tools/hooks/`, written by the programmer: `commit-msg` (`krama-notes-23`) and `pre-push`
-(`krama-notes-24`, D-045). Reviewed in r001–r004; #23 is closed, and #24, #25 and #26 close when the
-branch reaches `main`. A new clone wires the hooks with the README's *Setup*. `ground-up` is merged
+**Working on:** `m1/descope`, cut from `main` at `ac5a69c`, the `tool/commit-hook` merge (#24–#26
+closed, remote branch deleted). One branch, many commits: the descope records and their DECISIONS.md
+entries (DR-OWED-A02-01 … -06, DR-OWED-25-01 … -08), DECISIONS.md's layout, the arena cull, spec v2
+with the new syntax, and the STYLE.md pass. The layout otherwise stays as it is; `story/` is dropped
+(DR-OWED-25-07)
 
 **Blocked on:** -
 
 **Last green:** 39/39 unit tests passing under `make check`, clean under the §12 flags and under
 `-fsanitize=address,undefined -fno-sanitize-recover=undefined`. The harness is not in the gate
 
-**Next up:** Merge `tool/commit-hook` into `main` with `--no-ff`, labelled
-`tool/commit-hook: <subject>` — `commit-msg` checks its own branch's merge label. After pushing
-`main`: #24, #25 and #26 show `closed`, not `referenced`; delete the remote branch. Still to confirm
-from the `ground-up` merge: the D-041 issue shows `closed`; the remote branch is deleted; r001's
-#17–#20 are closed (the comma-listed `Closes:` closed only #16, `aside-notes-06`).
+**Next up:** Bring in the descope notes: `krama-notes-25` into `docs/discussion-notes/`, and
+`aside-notes-02`, `-04` and `-05` into `docs/discussion-notes/aside/`. Still to confirm from the
+`ground-up` merge: the D-041 issue shows `closed`; the remote branch is deleted; r001's #17–#20 are
+closed (the comma-listed `Closes:` closed only #16, `aside-notes-06`).
 
 **Paused packet:** `git/remote-tracking` (score 5) — the lab in `learn/git/remote-tracking/README.md`,
 accepted 2026-10-21 and put on hold 2026-10-23. Nothing waits on it now that D-041 answered Rule 4's
@@ -32,16 +33,12 @@ scope; it conflicts with `portability/portability-layers` (open) under the one-a
 (CLAUDE.md §8.7). `git/reachability` (queued, rescored 3 → 5 on 2026-11-30 by the `pre-push` work)
 sits underneath it. The rest of the track is in `learn/README.md`.
 
-Then, after `tool/commit-hook`:
+Then, after `m1/descope`:
 
-- **The M1 descope** — the arena cull, the `story/` layout, spec v2 with the new syntax
-  (DR-OWED-A02-01 … -06, `aside-notes-02`, `aside-notes-04`).
 - **The harness remainder** — `tests/stage/args/` with its six cases written in the new syntax, the
   runner (`krama-notes-20` Appendix A.3), and Makefile part B wiring the harness into `check`.
 - **`m1/fatal-cleanup`** — the `KRM_FATAL_*` rename and the macro-prefix convention. Its arena-OOM
   item goes with the cull.
-- **DECISIONS.md's layout** — at 105 KB it is too large for Claude to mirror whole; a ledger plus
-  one file per entry was discussed, not decided (`krama-notes-24` §7).
 
 **Deliberately incomplete** —
 
