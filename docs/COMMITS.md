@@ -58,6 +58,30 @@ absolute value.
 Refs: D-014
 ```
 
+### The `commit-msg` hook
+
+`tools/hooks/commit-msg` checks each message against this section, *Types* and *Scopes* before the
+commit exists. It reads its one argument, the message file, and finds the subject the way git's
+default cleanup does. It decides what kind of commit this is from git's state, never from the
+subject's shape: a merge is in progress when `MERGE_HEAD` exists.
+
+- **Ordinary commits** — structure first, `<type>[(<scope>[,<scope>])]: <subject>`; then the rules
+  this document states: the type is in *Types*; each scope is in *Scopes*; at most two scopes, none
+  repeated; no scope on `build` or `learn`; no `test` scope on a `test` commit. The tables are the
+  rule. The hook holds a copy of them, kept in step by hand.
+- **Merge commits** — one merged branch only, and a label matching one of:
+  - milestone: `m<N>/<stage>[,<stage>]: <subject>`
+  - learning: `learn/<topic>/<packet>: <subject>`
+  - tool: `tool/<tool-name>: <subject>`
+
+  The label must name a local branch that points at the commit being merged.
+- **Every subject** — no trailing sentence punctuation; over 72 characters is rejected, 51–72
+  warns. Lowercase after the colon and imperative mood are left to the author.
+- **`wip: <anything>`** is accepted once the structure matches, with no type or scope checks: a
+  `wip` commit is never pushed, and `pre-push` refuses it (see *Pushing*).
+
+The hooks run only once wired into a clone — see the README's *Setup*.
+
 ---
 
 ## Types
@@ -224,6 +248,14 @@ Rewrite freely until a commit is pushed; never after.
 
   `@{upstream}` is the branch as last seen on GitHub, so only unpushed commits are touched. On a
   branch's first push there is no upstream: use `main`, then `git push -u origin <branch>`.
+- **The `pre-push` hook** (`tools/hooks/pre-push`, D-045). For each ref pushed, it reads the
+  subjects of the commits leaving the machine — everything reachable from the local SHA and from
+  none of the remote's tracking refs (`git rev-list <local> --not --remotes=<remote>`), one rule for
+  new and existing branches alike; a deletion (local SHA all zeros) sends nothing and is skipped —
+  and refuses the push if any starts `wip`, `fixup!`, `squash!` or `amend!`. Not `main..local`: it
+  misses commits whenever local `main` is ahead of the remote's. If the commits cannot be listed,
+  the push is refused. Milliseconds per push. Not `make check` — a slow hook trains
+  `--no-verify`; the push gate above is where `make check` runs.
 - **Push before review.** A review describes commits that exist on GitHub (see *Reviews*).
 
 ---
@@ -388,36 +420,8 @@ refactor(parse): extract operand loop from additive and multiplicative
   automating a process that has not settled tends to enforce the wrong thing.
 -->
 
-- **`commit-msg` hook** validating the format, at `tools/hooks/commit-msg`. A script reading its one
-  argument, the message file. It finds the subject the way git's default cleanup does, then decides
-  what kind of commit it is from git's state, never from the subject's shape: a merge is in
-  progress when `MERGE_HEAD` exists.
-  - ordinary commits — structure first, `<type>[(<scope>[,<scope>])]: <subject>`; then the rules
-    this document states: the type is in *Types*; each scope is in *Scopes*; at most two scopes,
-    none repeated; no scope on `build` or `learn`; no `test` scope on a `test` commit. The tables
-    are the rule. The hook holds a copy of them, kept in step by hand.
-  - merge commits — the label matches one of:
-    - milestone: `m<N>/<stage>[,<stage>]: <subject>`
-    - learning: `learn/<topic>/<packet>: <subject>`
-    - tool: `tool/<tool-name>: <subject>`
-  - Rejects trailing sentence punctuation, leaves lowercase-after-colon and imperative mood to the
-    author
-  - Accepts `wip: <anything>` once the structure matches, with no type or scope checks: a `wip`
-    commit is never pushed, and `pre-push` refuses it
-
-  Length checked separately against the 50/72 limits. Without the merge patterns the hook rejects
-  every merge.
-
 - **`pre-commit` hook: keep it fast.** Build and format check only. Once a hook takes fifteen
   seconds, `--no-verify` becomes reflex and the enforcement is theatre.
-
-- **`pre-push` hook rejecting unsquashed commits.** For each ref pushed, read the subjects of the
-  commits leaving the machine — everything reachable from the local SHA and from none of the
-  remote's tracking refs (`git rev-list <local> --not --remotes=<remote>`), one rule for new and
-  existing branches alike; a deletion (local SHA all zeros) sends nothing and is skipped — and refuse
-  any starting `wip`, `fixup!`, `squash!` or `amend!`. Not `main..local`: it misses commits
-  whenever local `main` is ahead of the remote's. Milliseconds per push. Not `make check` — a slow
-  hook trains `--no-verify`.
 
 - **Tag milestone completions** — `git tag v0.1-milestone1`. Gives a stable reference for "the
   language as specified in v1."
@@ -496,7 +500,7 @@ or `git rebase --abort` to put everything back as it was.
 
 ### 5. Review
 
-Write `docs/review/<milestone>/<branch>/rNNN.md` and file its issues (`docs/review/README.md`). Fixes go
+Write `docs/review/<branch>/rNNN.md` and file its issues (`docs/review/README.md`). Fixes go
 through steps 3 and 4 again.
 
 ```
