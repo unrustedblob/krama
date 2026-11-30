@@ -12,8 +12,11 @@ is a fix, stay with the programmer.
 ## Layout
 
 ```
-docs/review/<milestone>/<branch>/rNNN.md
+docs/review/<branch>/rNNN.md
 ```
+
+`<branch>` is the branch name verbatim, so its own prefix gives the folder: `m1/cli-args/`,
+`tool/commit-hook/`, `learn/git/reachability/`.
 
 - **One file per pass.** `rNNN` counts passes on a branch and restarts at `r001` on each branch. A
   pass may cover any part of the branch — build work in one, the test driver in the next.

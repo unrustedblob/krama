@@ -1,0 +1,50 @@
+#! /usr/bin/env python3
+
+# Hook checking for local markers in the commit subject's <type>.
+#
+# Note: Assumes the commit subject was already validated by the commit-msg
+# hook. Formatting issues (like invalid casing or leading spaces, e.g., 'WIP'
+# or ' wip') are not rechecked here. If commit-msg was bypassed via
+# `--no-verify`, the format is treated as intentional.
+
+import os
+import subprocess
+import sys
+
+REMOTE = sys.argv[1]
+NUL_HASH = "0" * 40
+
+USE_COLOR = sys.stderr.isatty() and not os.getenv("NO_COLOR")
+RED = "\033[31m" if USE_COLOR else ""
+RESET = "\033[0m" if USE_COLOR else ""
+
+outgoing: list[tuple[str, str, str]] = []
+for line in sys.stdin:
+    local_hash = line.strip().split(" ")[1]
+    if local_hash == NUL_HASH:
+        continue
+
+    command = ["git", "rev-list", "--pretty=oneline", local_hash, "--not", f"--remotes={REMOTE}"]
+    proc = subprocess.run(command, capture_output=True, check=False, text=True)
+    if proc.returncode:
+        sys.exit(
+            f"{RED}[UnhandledError]{RESET} Exit code {proc.returncode} while running:\n\t{' '.join(command)}"
+        )
+    info = proc.stdout.rstrip()
+
+    local_ref = line.strip().split(" ")[0]
+    for record in info.splitlines():
+        commit_hash, _, subject = record.partition(" ")
+        outgoing.append((local_ref, commit_hash, subject))
+
+invalid_prefixes = ("wip", "fixup!", "squash!", "amend!")
+errors: list[str] = []
+for local_ref, commit_hash, subject in outgoing:
+    p = next((p for p in invalid_prefixes if subject.startswith(p)), None)
+    if p is not None:
+        errors.append(f"In {local_ref} commit {commit_hash[:7]} {subject}, found '{p}'")
+
+if errors:
+    errors.insert(0, f"{RED}[PushError]{RESET} Following issue(s) found in commit(s)")
+    errors.append("Use `reset --soft` or `rebase -i` to correct before push")
+    sys.exit("\n".join(errors))
