@@ -1,6 +1,6 @@
 # D-020 — Emitted C standard
 
-**Status:** Deferred · **Session:** 07 · **Spec:** §13 item 3
+**Status:** Superseded by D-065 · **Session:** 07 · **Spec:** §13 item 3
 
 **Deferred.** No decision until a genuine fork appears in generated code.
 

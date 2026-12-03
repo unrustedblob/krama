@@ -44,7 +44,7 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-017 | Single unary minus, not recursive | Decided | 06 |
 | D-018 | Milestone restrictions live in the checker, not the grammar | Superseded by D-051 | 06 |
 | D-019 | Transpiler source targets C23 | Decided | 07 |
-| D-020 | Emitted C standard | Deferred | 07 |
+| D-020 | Emitted C standard | Superseded by D-065 | 07 |
 | D-021 | String interning for identifiers | Deferred | 07 |
 | D-022 | Macros permitted for what only macros can do | Decided | 08 |
 | D-023 | Assistant interaction rules live in CLAUDE.md | Decided | 09 |
@@ -77,6 +77,24 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-050 | Tests compare the emitted C text, and the emitted C must compile | Decided | A-02 |
 | D-051 | The grammar grows each milestone | Decided | A-02 |
 | D-052 | The arena is culled until something built needs it | Decided | A-04 |
+| D-053 | `let` declares an immutable binding, with a mandatory type and initializer | Decided | A-02 |
+| D-054 | Blocks open with `:` and close with `;`; a type follows its name directly | Decided | 25 |
+| D-055 | `,` is required before a non-keyword statement and an error before a keyword | Decided | 25 |
+| D-056 | `()` is required in a function header even with no parameters | Decided | 25 |
+| D-057 | M1 has no comments, and `#` is left unclaimed | Decided | 25 |
+| D-058 | M1's token classes, with `i32` a reserved type token | Decided | 25 |
+| D-059 | Identifiers are ASCII letters, digits and `_`, not starting with a digit | Decided | 26 |
+| D-060 | Krama names are emitted with the prefix `krmc_` | Decided | 26 |
+| D-061 | Integer literals are decimal, with no leading zero | Decided | 26 |
+| D-062 | Source text is ASCII, and a non-empty file ends with a newline | Decided | 26 |
+| D-063 | An M1 program is the fixed header `fn main() i32:` around its body | Decided | 26 |
+| D-064 | Every name read must be declared, and every binding must be read | Decided | 26 |
+| D-065 | Emitted C compiles unchanged under every published C standard from C99 up | Decided | 26 |
+| D-066 | The compile check runs both GCC and Clang | Decided | 26 |
+| D-067 | kramac builds with GCC 14 and Clang 19, the oldest pair providing what the source uses | Decided | 26 |
+| D-068 | Spec v2 is one document in two parts: the language and the architecture | Decided | 26 |
+| D-069 | The repository layout stays as it is; the story arc lives in `krama-book` | Decided | 25 |
+| D-070 | `learn/` summaries stay in `learn/` | Decided | 25 |
 
 **Status values:** `Decided` · `Deferred` · `Superseded by D-###` · `Clobbered by D-###` · `Reopened`
 
