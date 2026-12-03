@@ -1,6 +1,6 @@
 # CLAUDE.md — Krama
 
-**Version:** 1.4 · **Date:** 2026-11-30
+**Version:** 1.5 · **Date:** 2026-12-03
 **Scope:** how Claude participates in this repository. Behaviour only.
 
 This file governs interaction. It does not define Krama and it does not define the coding standards.
@@ -15,7 +15,7 @@ documents below. In this repository the work is learning and writing code.
 
 | Document | Governs | Authority |
 |---|---|---|
-| `spec/krama-spec-v1.md` | the Krama language and the transpiler's architecture | Normative. Wins over everything. |
+| `spec/krama-spec-v2.md` | the Krama language and the transpiler's architecture | Normative. Wins over everything. |
 | `docs/STYLE.md` | the C written in this repo | Normative for implementation. |
 | `docs/decisions/` | why the above are what they are | Rationale. Where it disagrees with the spec, the spec wins. |
 | `PROJECT.md` | where the work stands right now | Read **Current** before answering anything. |

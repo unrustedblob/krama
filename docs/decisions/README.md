@@ -1,6 +1,6 @@
 # Krama — Decisions Index
 
-Rationale record. The **specification** (`krama-spec-v1.md`) says what Krama *is*; this document says
+Rationale record. The **specification** (`spec/krama-spec-v2.md`) says what Krama *is*; this document says
 why, what was rejected, and when to reopen.
 
 **Precedence:** where this document and the spec disagree, **the spec wins**. If a decision changes,
@@ -95,6 +95,7 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-068 | Spec v2 is one document in two parts: the language and the architecture | Decided | 26 |
 | D-069 | The repository layout stays as it is; the story arc lives in `krama-book` | Decided | 25 |
 | D-070 | `learn/` summaries stay in `learn/` | Decided | 25 |
+| D-071 | Emitted C is compared after clang-format normalizes both sides | Decided | 27 |
 
 **Status values:** `Decided` · `Deferred` · `Superseded by D-###` · `Clobbered by D-###` · `Reopened`
 

@@ -1,9 +1,11 @@
-# Krama — Language and Transpiler Specification, v1 (Milestone 1)
+# Krama — Language and Transpiler Specification, v1 (Milestone 1) [obsolete]
 
 **Status:** Closed for milestone 1. Implementation may begin against this document.
 **Date:** 2026-08-12
 **Supersedes:** design notes sessions 01–06 (retained as the decision record).
 **Amended:** 2026-09-23 — §11.1 (`D-037`)
+**Obsolete:** 2026-12-03 — replaced by `krama-spec-v2.md` (D-048). Frozen and kept so that
+decisions citing it by section still resolve. It has no authority over the language.
 
 > This is the reference document. Where it disagrees with the session notes, this document wins.
 > Items still undecided are isolated in §13 and none of them block the AST.

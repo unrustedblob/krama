@@ -1,11 +1,11 @@
 # Krama — C Coding Standards
 
-**Version:** 1.10 · **Date:** 2026-11-30
+**Version:** 1.11 · **Date:** 2026-12-03
 **Status:** Final for milestone 1. Amend by addition when a rule is actually needed.
 **Target standard:** C23 (`-std=c23`, pinned)
 
 Rules only. Rationale for individual decisions lives in `docs/decisions/`; language rules live in
-`spec/krama-spec-v1.md`.
+`spec/krama-spec-v2.md`.
 
 These rules govern the C in this repository. Python, used only for test and doc tooling, is covered
 by its own row in §13 and nowhere else.
