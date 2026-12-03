@@ -7,37 +7,51 @@
 
 ## Current
 
-**Milestone:** 1 — being descoped on `m1/descope`. Until spec v2 lands, the new M1 is as recorded in
-`krama-notes-25`: one `fn main() i32:` with a `let` and a `return`. Spec v1's milestone (three
-scalar types, arithmetic, `@print`) goes with it
+**Milestone:** 1 — descoped (D-048). Spec v2 is the reference: one `fn main() i32:` stub with `let`
+bindings and a `return`, emitting C99-intersection C (D-065). Spec v1 is frozen and `[obsolete]`
 
-**Working on:** `m1/descope`, cut from `main` at `ac5a69c`, the `tool/commit-hook` merge (#24–#26
-closed, remote branch deleted). One branch, many commits: the descope records and their decision
-entries (DR-OWED-A02-01 … -06, DR-OWED-25-01 … -08), the arena cull, spec v2
-with the new syntax, and the STYLE.md pass. The layout otherwise stays as it is; `story/` is dropped
-(DR-OWED-25-07)
+**Working on:** `m1/descope`, cut from `main` at `ac5a69c`. Landed so far:
+- the descope notes (`krama-notes-25`, `-26`, asides 02, 04, 05);
+- the decisions split into `docs/decisions/` (D-046);
+- D-047 to D-071;
+- the arena cull (D-052, tag `archive/arena-1`);
+- spec v2.
 
 **Blocked on:** -
 
-**Last green:** 39/39 unit tests passing under `make check`, clean under the §12 flags and under
-`-fsanitize=address,undefined -fno-sanitize-recover=undefined`. The harness is not in the gate
+**Last green:** the unit-test step left with the arena (D-052), so "39/39 unit tests" no longer
+applies. Re-establish what `make check` runs, and its result, before the close-out. The harness is
+not in the gate
 
-**Next up:** Bring in the descope notes: `krama-notes-25` into `docs/discussion-notes/`, and
-`aside-notes-02`, `-04` and `-05` into `docs/discussion-notes/aside/`. Still to confirm from the
-`ground-up` merge: the D-041 issue shows `closed`; the remote branch is deleted; r001's #17–#20 are
-closed (the comma-listed `Closes:` closed only #16, `aside-notes-06`).
+**Next up:** the rest of `m1/descope`, in roughly this order:
+1. The v1 clobber sweep: D-008/009/012–017, each `Clobbered by D-048` or superseded by its M1
+   replacement, confirmed entry by entry.
+2. `[stale]` tags on notes 01–08 and 11.
+3. The STYLE.md pass: the arena rules (§9.2, and the mentions in §3.6, §9.1, §9.5, §14), the "phase 2"
+   drift (§12, §13) and the "Final for milestone 1" header.
+4. COMMITS.md: a type for removing code (`chore` was stretched for the cull).
+5. Close-out: this section and a log entry.
+
+Still to confirm:
+- the arena issues (#11 and any others) show *closed as not planned*;
+- the `c23-constexpr` ledger row is in `learn/README.md`;
+- from the `ground-up` merge: the D-041 issue shows `closed`, the remote branch is deleted, and
+  r001's #17–#20 are closed.
 
 **Paused packet:** `git/remote-tracking` (score 5) — the lab in `learn/git/remote-tracking/README.md`,
 accepted 2026-10-21 and put on hold 2026-10-23. Nothing waits on it now that D-041 answered Rule 4's
 scope; it conflicts with `portability/portability-layers` (open) under the one-active-packet limit
 (CLAUDE.md §8.7). `git/reachability` (queued, rescored 3 → 5 on 2026-11-30 by the `pre-push` work)
-sits underneath it. The rest of the track is in `learn/README.md`.
+sits underneath it, as do the newly queued `name-mangling` and `c23-constexpr`. The rest of the
+track is in `learn/README.md`.
 
 Then, after `m1/descope`:
 
 - **The harness remainder** — `tests/stage/args/` with its six cases written in the new syntax, the
-  runner (`krama-notes-20` Appendix A.3), and Makefile part B wiring the harness into `check`.
-- **`m1/fatal-cleanup`** — the `KRM_FATAL_*` rename and the macro-prefix convention. 
+  runner (`krama-notes-20` Appendix A.3), and Makefile part B wiring the harness into `check`. The
+  compile check needs clang-19 alongside GCC 14 (D-066, D-067), and the comparison needs
+  clang-format-19 (D-071).
+- **`m1/fatal-cleanup`** — the `KRM_FATAL_*` rename and the macro-prefix convention.
 
 **Deliberately incomplete** —
 
