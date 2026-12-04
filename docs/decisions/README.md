@@ -30,8 +30,8 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-003 | Arena allocator for the AST | Clobbered by D-052 | 01 |
 | D-004 | String slices into one source buffer | Decided | 01 |
 | D-005 | Spans on every token | Decided | 01 |
-| D-006 | Verification scope: semantics + interpreter + properties | Decided | 01 |
-| D-007 | No implicit conversion anywhere | Decided | 02 |
+| D-006 | Verification scope: semantics + interpreter + properties | Clobbered by D-050 | 01 |
+| D-007 | No implicit conversion anywhere | Clobbered by D-049 | 02 |
 | D-008 | Type-directed `@print`, not fixed format specifiers | Clobbered by D-048 | 02 |
 | D-009 | Cascading recursive descent over Pratt | Clobbered by D-048 | 02 |
 | D-010 | Iterative EBNF plus a separate associativity table | Clobbered by D-048 | 02 |
