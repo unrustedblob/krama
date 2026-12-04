@@ -1,6 +1,8 @@
-# Krama Transpiler — Design Notes, Session 05
+# Krama Transpiler — Design Notes, Session 05 [stale]
 
 **Date:** 2026-08-12
+**Stale:** 2026-12-04 — consolidated into spec v1, which spec v2 replaces (D-048). Kept readable for
+review; not quotable as authority (`aside-notes-04` §6).
 **Status:** Pre-implementation. No code written.
 **Scope:** Division definition correction; trapping mechanism clarified; runtime prelude introduced;
 grammar revised for `@print`, mandatory return, and removal of user-defined calls.

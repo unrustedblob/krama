@@ -1,6 +1,8 @@
-# Krama Transpiler — Design Notes, Session 02
+# Krama Transpiler — Design Notes, Session 02 [stale]
 
 **Date:** 2026-08-11
+**Stale:** 2026-12-04 — consolidated into spec v1, which spec v2 replaces (D-048). Kept readable for
+review; not quotable as authority (`aside-notes-04` §6).
 **Status:** Pre-implementation. No code written.
 **Scope of session:** Answers to session 01 open questions; type system consequences; expression
 parsing strategy.
