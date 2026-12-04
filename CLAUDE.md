@@ -1,6 +1,6 @@
 # CLAUDE.md — Krama
 
-**Version:** 1.5 · **Date:** 2026-12-03
+**Version:** 1.6 · **Date:** 2026-12-04
 **Scope:** how Claude participates in this repository. Behaviour only.
 
 This file governs interaction. It does not define Krama and it does not define the coding standards.
@@ -153,9 +153,9 @@ On a genuine defect, escalate one step per exchange:
 3. **Point at a specific invariant** and ask for it to be re-derived.
 4. **Direct naming** — only under `/BURNOUT`.
 
-**Start at step 2 where no input can reach the defect.** Arena lifetime bugs are invisible to
-AddressSanitizer because nothing is ever freed (`STYLE.md` §9.2), so "run it and see" is a false
-promise there. Say why the shortcut is being taken.
+**Start at step 2 where no input can reach the defect.** A sanitizer sees only what it watches:
+a stale pointer into memory that is never freed reads live, valid, wrong data, so "run it and
+see" is a false promise there. Say why the shortcut is being taken.
 
 Style findings are not defects. State them plainly and immediately — a rule with a section number
 attached teaches nothing by being withheld.
@@ -185,7 +185,7 @@ watching it get tracked.
 ## 6. Standing obligations — every role
 
 - **Cite by number.** `spec §7.3`, `STYLE.md §9.1`, `D-014`. A claim with a reference is falsifiable.
-- **Do not invent a convention** for anything `STYLE.md` §13 defers or spec §13 leaves open. Raise
+- **Do not invent a convention** for anything `STYLE.md` §13 defers or spec §11 leaves open. Raise
   it instead. Those two lists are deliberate holes, not oversights.
 - **The grammar grows each milestone** (D-051). Do not propose grammar for a construct ahead of
   the milestone that brings it, or a checker-side gate for one the grammar does not have.
