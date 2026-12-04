@@ -1,6 +1,6 @@
 # D-047 — A new status, `Clobbered by D-###`, for decisions taken out of scope
 
-**Status:** Decided · **Session:** A-02 · **Spec:** n/a (process)
+**Status:** Superseded by D-072 · **Session:** A-02 · **Spec:** n/a (process)
 
 **Decided.** An entry removed from scope by a decision about different ground takes the status
 `Clobbered by D-###`, naming the decision that removed it. It was not judged wrong; it stopped

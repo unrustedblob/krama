@@ -36,8 +36,6 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-009 | Cascading recursive descent over Pratt | Clobbered by D-048 | 02 |
 | D-010 | Iterative EBNF plus a separate associativity table | Clobbered by D-048 | 02 |
 | D-011 | Fixed-width types, defined by spec not host | Decided | 03 |
-| D-008 | Type-directed `@print`, not fixed format specifiers | Clobbered by D-048 | 02 |
-| D-009 | Cascading recursive descent over Pratt | Clobbered by D-048 | 02 |
 | D-012 | `#` line comments | Clobbered by D-057 | 04 |
 | D-013 | `/` has no integer signature | Clobbered by D-048 | 04 |
 | D-014 | Euclidean division for `//` and `%` | Clobbered by D-048 | 05 |
@@ -73,7 +71,7 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-044 | Python lint settings live in a repository `ruff.toml` | Decided | 23 |
 | D-045 | `pre-push` refuses local-only markers and checks nothing else | Decided | 24 |
 | D-046 | Decisions live one per file, indexed by a hand-kept README | Decided | 26 |
-| D-047 | A new status, `Clobbered by D-###`, for decisions taken out of scope | Decided | A-02 |
+| D-047 | A new status, `Clobbered by D-###`, for decisions taken out of scope | Superseded by D-072 | A-02 |
 | D-048 | Milestone 1 is descoped; the spec is built, not designed up front | Decided | A-02 |
 | D-049 | Two principle sets: the language's in the spec, the design's in the decisions index | Decided | A-02, 25 |
 | D-050 | Tests compare the emitted C text, and the emitted C must compile | Decided | A-02 |
