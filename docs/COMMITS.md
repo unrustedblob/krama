@@ -19,8 +19,8 @@ issue trailers is `D-031`; the `learn` type and learning branches come from `D-0
 ### Subject line
 
 ```
-feat(lex): add span tracking to token stream
-build: add sanitizer target to Makefile
+feat(cli): take a source path, add exit codes
+build: add fmt, fmt_check and check targets
 ```
 
 - **Imperative mood.** "add", not "added" or "adds". Reads as an instruction to the codebase.

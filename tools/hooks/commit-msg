@@ -118,6 +118,7 @@ if proc.returncode == 1:
         "perf",
         "chore",
         "learn",
+        "cull",
     ]
     err_msg: list[str] = []
     if type_in_commit not in valid_types:
