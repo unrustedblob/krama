@@ -98,6 +98,7 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-069 | The repository layout stays as it is; the story arc lives in `krama-book` | Decided | 25 |
 | D-070 | `learn/` summaries stay in `learn/` | Decided | 25 |
 | D-071 | Emitted C is compared after clang-format normalizes both sides | Decided | 27 |
+| D-072 | Clobbered means removable; superseded means the reasoning carries on | Decided | 28 |
 
 **Status values:** `Decided` · `Deferred` · `Superseded by D-###` · `Clobbered by D-###` · `Reopened`
 
