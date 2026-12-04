@@ -7,64 +7,66 @@
 
 ## Current
 
-**Milestone:** 1 single `main`, three scalar types, arithmetic, `@print` — to be descoped (see
-Next up)
+**Milestone:** 1 — descoped (D-048). Spec v2 is the reference: one `fn main() i32:` stub with `let`
+bindings and a `return`, emitting C99-intersection C (D-065). Spec v1 is frozen and `[obsolete]`.
 
-**Working on:** `tool/commit-hook` — done, waiting to merge. Both hooks are built in Python under
-`tools/hooks/`, written by the programmer: `commit-msg` (`krama-notes-23`) and `pre-push`
-(`krama-notes-24`, D-045). Reviewed in r001–r004; #23 is closed, and #24, #25 and #26 close when the
-branch reaches `main`. A new clone wires the hooks with the README's *Setup*. `ground-up` is merged
+**Working on:** `m1/descope`, cut from `main` at `ac5a69c`. Complete; merging next. Landed:
+- the descope notes (`krama-notes-25` to `-28`, asides 02, 04, 05);
+- the decisions split into `docs/decisions/` (D-046), and D-047 to D-074;
+- the arena cull (D-052, tag `archive/arena-1`);
+- spec v2, and the v1 clobber sweep (D-072); `[stale]` tags on notes 01–08 and 11;
+- STYLE.md 1.12 (D-073) and CLAUDE.md 1.6;
+- COMMITS.md: the `cull` type, scopes cut to `cli` and `test` (D-074), the hook in step;
+- `src/` in line with STYLE.md 1.12.
 
 **Blocked on:** -
 
-**Last green:** 39/39 unit tests passing under `make check`, clean under the §12 flags and under
-`-fsanitize=address,undefined -fno-sanitize-recover=undefined`. The harness is not in the gate
+**Last green:** 2026-12-04, `make fmt && make clean && make check`: the format gate, and kramac and
+kramac-san built from clean under STYLE.md §12's flags. The gate does not yet run the harness or
+either binary.
 
-**Next up:** Merge `tool/commit-hook` into `main` with `--no-ff`, labelled
-`tool/commit-hook: <subject>` — `commit-msg` checks its own branch's merge label. After pushing
-`main`: #24, #25 and #26 show `closed`, not `referenced`; delete the remote branch. Still to confirm
-from the `ground-up` merge: the D-041 issue shows `closed`; the remote branch is deleted; r001's
-#17–#20 are closed (the comma-listed `Closes:` closed only #16, `aside-notes-06`).
+**Next up:**
+1. Merge `m1/descope` with `--no-ff`; delete the remote branch.
+
+Still to confirm:
+- the arena issues (#11 and any others) show *closed as not planned*;
+- from the `ground-up` merge: the D-041 issue shows `closed`, the remote branch is deleted, and
+  r001's #17–#20 are closed.
 
 **Paused packet:** `git/remote-tracking` (score 5) — the lab in `learn/git/remote-tracking/README.md`,
 accepted 2026-10-21 and put on hold 2026-10-23. Nothing waits on it now that D-041 answered Rule 4's
 scope; it conflicts with `portability/portability-layers` (open) under the one-active-packet limit
 (CLAUDE.md §8.7). `git/reachability` (queued, rescored 3 → 5 on 2026-11-30 by the `pre-push` work)
-sits underneath it. The rest of the track is in `learn/README.md`.
+sits underneath it, as do the newly queued `name-mangling` and `c23-constexpr`. The rest of the
+track is in `learn/README.md`.
 
-Then, after `tool/commit-hook`:
+Then, after `m1/descope`:
 
-- **The M1 descope** — the arena cull, the `story/` layout, spec v2 with the new syntax
-  (DR-OWED-A02-01 … -06, `aside-notes-02`, `aside-notes-04`).
 - **The harness remainder** — `tests/stage/args/` with its six cases written in the new syntax, the
-  runner (`krama-notes-20` Appendix A.3), and Makefile part B wiring the harness into `check`.
-- **`m1/fatal-cleanup`** — the `KRM_FATAL_*` rename and the macro-prefix convention. Its arena-OOM
-  item goes with the cull.
-- **DECISIONS.md's layout** — at 105 KB it is too large for Claude to mirror whole; a ledger plus
-  one file per entry was discussed, not decided (`krama-notes-24` §7).
+  runner (`krama-notes-20` Appendix A.3), and Makefile part B wiring the harness into `check`. The
+  compile check needs clang-19 alongside GCC 14 (D-066, D-067), and the comparison needs
+  clang-format-19 (D-071).
+- **`m1/fatal-cleanup`** — the `KRM_FATAL_*` rename and the macro-prefix convention; `fatal`'s
+  scope, `KRMExitStatus`'s spelling, and `fatal` being uncalled with an exit path that always exits
+  `INTERNAL` (`krama-notes-28` items 81–83).
+- **Editor** — commit or ignore `.helix/`; one clang-format binary for Helix and `make fmt`
+  (items 84–85).
 
 **Deliberately incomplete** —
 
 | Location | State | Intent |
 |---|---|---|
-| `arena.c` — block size | Round starting number, not derived from node size | Revisit once `struct ASTNode` exists and its size is known |
-| `arena.c` — mark/release | Absent | Nothing in milestone 1 reclaims early; the AST lives to teardown. Additive when multi-file arrives |
-| `arena.c` — alignment | Fixed at `alignof(max_align_t)` | Per-type alignment is a later refinement, STYLE.md §9.2 |
-| `arena.c` — ASan poisoning | Absent | `ASAN_POISON_MEMORY_REGION` on block creation, unpoison per allocation. Planned follow-up, STYLE.md §9.2 |
-| `tests/` — abort paths | Untested | Every `FATAL_PATH_ABORT` ends the process, which the in-process suite cannot survive. Needs a process-per-case driver; the Python driver of D-036 / D-037 is its seed. First concrete case is D-029 |
-| `tests/unit_tests/test_arena.c` — test 2 capacity check | Compares against the initial capacity, not the current one | Passes regardless of cursor movement. Left until the milestone 2 arena revision (D-027, D-028) rewrites the fixture anyway |
 | `Makefile` — `make test` | Builds the test binary, does not run it | `check` runs the binary directly meanwhile. Revisit when the `.krm`/`.expected` pairs land and `test` gains a runner |
 | `tests/` — output volume | Full per-assertion output on every run | A quiet mode reducing a pass to `N / Total Passed` would make a full gate run read as a short checklist. Cosmetic until the corpus grows |
 | Hooks — `pre-commit` | Absent. `commit-msg` and `pre-push` are built | COMMITS.md *Notes — deferred* carries the intended shape: build and format check only. Waits until the other two are habitual |
-| `tests/unit_tests/test_arena.c` - `CHECK` macro | Potentially could be a function wrapped in a macro | Per STYLE.md's §8.4 a macro should only be used for the listed use cases, the `CHECK` macro can effectively be replaced by a function, deferring this till the next unit test as at that point it's possible `CHECK` would move to its own file |
 | `src/main.c` — argument contract | **Untested.** The harness validates manifests but has no runner, no fixtures, and is not in `make check`; commit 4's one-commit window stays open | The harness-remainder branch, after the descope. The fixtures need the new syntax |
 | `tests/harness/kramat.py` — header parser | Light: no enum scoping, no rejection of unknown lines inside the enum, no trailing comments. A misspelled enumerator compiles and silently shifts later values | Closed by the `--dump-exit-codes` cross-check, #21 (D-039). `exit_codes.h`'s header comment states the format rules meanwhile |
-| `tests/harness/kramat.py` — repository root | Taken as two levels above the driver file | Revisit if the layout changes (`krama-notes-19` §5.4) — the `story/` move is the likely trigger |
+| `tests/harness/kramat.py` — repository root | Taken as two levels above the driver file | Revisit whenever the directory structure changes (`krama-notes-19` §5.4) |
 | `tests/harness/kramat.py` — per-case timeout | Absent; a hanging case stalls the run | A hang is loud, not silent. Add one on the first hang (`krama-notes-19` §7) |
 | `tests/harness/kramat.py` — stdout | Unchecked under `expected = "#none"`, and `main` still dumps the file | stdout gets real coverage with `.expected` files; the dump goes with the lexer (`krama-notes-18` §7.4) |
 | `tools/hooks/commit-msg` — `fixup!`, `squash!`, `amend!` | Rejected: the structural check does not know the prefixes, though COMMITS.md Rule 3 recommends `--fixup` with `--autosquash`. Use `--no-verify` for the marker commit, or plain `rebase -i` | Accept the three as local-only markers, like `wip`, when the workflow first needs them; `pre-push` refuses them either way |
 | `tools/hooks/commit-msg` — `Revert "…"` | Rejected: COMMITS.md states no rule for reverts | Decide the subject form, and whether git's own is kept, when the first revert is needed |
-| `tools/hooks/commit-msg` — type and scope lists | Hard-coded copies of COMMITS.md's *Types* and *Scopes*, kept in step by hand | Move to a TOML file read with `tomllib` once the descope trims the scopes (`krama-notes-23` §5) |
+| `tools/hooks/commit-msg` — type and scope lists | Hard-coded copies of COMMITS.md's *Types* and *Scopes*, kept in step by hand | Scopes trimmed (D-074). Move to a TOML file read with `tomllib` on its own branch, after the harness driver is complete; until then the copy is small enough to keep by hand, and a missed update shows as a refused commit (`krama-notes-23` §5) |
 | `tools/hooks/commit-msg` — cleanup it cannot see | Mirrors git's default cleanup only: an explicit `--cleanup`, `commit.cleanup`, `core.commentChar` / `commentString` (including `auto`), and an exported `GIT_EDITOR=:` can make git keep or strip lines the hook judged otherwise | Handle each when it is first used |
 
 ---
@@ -922,9 +924,61 @@ and `Revert "…"` stay rejected by `commit-msg`. The *Hooks* row now covers `pr
 
 ---
 
+### 2026-11-30 → 2026-12-04 — `m1/descope`: spec v2, the sweep, the STYLE cut
+
+**Did.**
+
+1. Descoped M1 under "build drives the spec" (D-048): spec v2 written from D-048–D-068, v1 frozen
+   as `[obsolete]`, the arena culled (D-052), decisions split one per file (D-046).
+2. Swept v1's decisions: ten clobbered, and D-047's boundary replaced by the removal test (D-072).
+   Notes 01–08 and 11 tagged `[stale]`.
+3. Cut STYLE.md to what the code exercises (D-073, 1.12) and commit scopes to what the tree holds
+   (D-074); added `cull`. `src/` brought in line with 1.12.
+
+**Worked.**
+
+1. One principle, applied three times. The spec, the style guide and the commit vocabulary each
+   shrank to what has evidence, and each cut was a single test, not a list of trims.
+2. Testing a boundary on real entries. D-012 broke D-047 on its second ambiguous case, which is
+   exactly what D-047's *Revisit if* predicted.
+3. Distrusting a quiet pass. `make clean` before `make check` showed the earlier silent green had
+   compiled nothing.
+
+**Didn't.**
+
+1. `aside-notes-04` §4's STYLE pass, which kept next-stage rules and examples. Overtaken by D-073.
+2. Keeping D-047 and marking three entries superseded: the index would point at answers never given.
+3. `drop` or `trunc` as the removal type; an entry for every new scope; "a scope's first commit is
+   a `feat`" as a rule — a module-extracting `refactor` breaks it.
+
+**Friction.**
+
+1. **The sweep's list was short by three.** D-010, D-006 and D-007 were missing from notes 27 and
+   **Current**, and the eight-entry sweep (`b73b4a0`) landed before D-072, so history holds two.
+2. **A silent gate.** `make check` on an up-to-date `build/` compiled nothing and exited 0. `FATAL`
+   has the same blind spot: never expanded, so never compiled.
+3. **Helix read `.h` as C++**, so headers were never formatted on save. Found only because
+   `fmt_check` would have refused `fatal.h`.
+4. **`3de285e`**, the spec commit, went in as unscoped `docs:` and is pushed; D-074 later removed
+   `spec` anyway.
+5. **Claude was wrong three times:** a `git log -1` that printed one commit, `-Wconversion` said to
+   watch an explicit cast, and a correct conversion statement misread as a gap (a `/ground-up`
+   request raised and withdrawn). A draft sent as a file also landed in the repo as
+   `Claude outputs/`.
+
+**Stubbed.** `FATAL` compiles for the first time at its first call (`m1/fatal-cleanup`). The abort
+paths row leaves *Deliberately incomplete*: the in-process suite it described went with the arena.
+
+**Next.**
+
+1. Merge `m1/descope` with `--no-ff`; confirm the carried issues; delete the remote branch.
+2. The harness remainder, then `m1/fatal-cleanup`.
+
+---
+
 ## Conventions
 
-- **Dates, not session numbers**, in the log. Session numbers live in `DECISIONS.md`.
+- **Dates, not session numbers**, in the log. Session numbers live in the decision entries.
 - **Reference decision IDs** where relevant: "chose flat array over linked list here, follows D-003."
 - **Do not delete failures.** A dead end that took three hours is worth more in this file than the
   fix that eventually worked — the fix is in the code, the dead end is not recoverable from

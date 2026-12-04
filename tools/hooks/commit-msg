@@ -118,6 +118,7 @@ if proc.returncode == 1:
         "perf",
         "chore",
         "learn",
+        "cull",
     ]
     err_msg: list[str] = []
     if type_in_commit not in valid_types:
@@ -138,18 +139,8 @@ if proc.returncode == 1:
         scopes = scopes_in_commit[1 : len(scopes_in_commit) - 1].split(",")
         nscopes = len(scopes)
         valid_scopes = [
-            "lex",
-            "parse",
-            "ast",
-            "check",
-            "codegen",
-            "interp",
-            "rt",
-            "arena",
             "cli",
-            "diag",
             "test",
-            "spec",
         ]
         scope_errors: list[str] = []
         if nscopes > 2:

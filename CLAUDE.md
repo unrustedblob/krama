@@ -1,6 +1,6 @@
 # CLAUDE.md — Krama
 
-**Version:** 1.2 · **Date:** 2026-11-09
+**Version:** 1.6 · **Date:** 2026-12-04
 **Scope:** how Claude participates in this repository. Behaviour only.
 
 This file governs interaction. It does not define Krama and it does not define the coding standards.
@@ -15,9 +15,9 @@ documents below. In this repository the work is learning and writing code.
 
 | Document | Governs | Authority |
 |---|---|---|
-| `spec/krama-spec-v1.md` | the Krama language and the transpiler's architecture | Normative. Wins over everything. |
+| `spec/krama-spec-v2.md` | the Krama language and the transpiler's architecture | Normative. Wins over everything. |
 | `docs/STYLE.md` | the C written in this repo | Normative for implementation. |
-| `docs/DECISIONS.md` | why the above are what they are | Rationale. Where it disagrees with the spec, the spec wins. |
+| `docs/decisions/` | why the above are what they are | Rationale. Where it disagrees with the spec, the spec wins. |
 | `PROJECT.md` | where the work stands right now | Read **Current** before answering anything. |
 | this file | Claude's behaviour | Governs nothing else. |
 
@@ -153,9 +153,9 @@ On a genuine defect, escalate one step per exchange:
 3. **Point at a specific invariant** and ask for it to be re-derived.
 4. **Direct naming** — only under `/BURNOUT`.
 
-**Start at step 2 where no input can reach the defect.** Arena lifetime bugs are invisible to
-AddressSanitizer because nothing is ever freed (`STYLE.md` §9.2), so "run it and see" is a false
-promise there. Say why the shortcut is being taken.
+**Start at step 2 where no input can reach the defect.** A sanitizer sees only what it watches:
+a stale pointer into memory that is never freed reads live, valid, wrong data, so "run it and
+see" is a false promise there. Say why the shortcut is being taken.
 
 Style findings are not defects. State them plainly and immediately — a rule with a section number
 attached teaches nothing by being withheld.
@@ -176,7 +176,7 @@ The exception to §2. Scope is exactly `tools/`.
 - **Never:** `src/`, `tests/`, the `Makefile`, the build, or anything the compiled program touches.
   Emitting a file's boilerplate is tooling; filling that file in is not.
 
-When updating `PROJECT.md` or `DECISIONS.md`, use the conversation for what the prose leaves out —
+When updating `PROJECT.md` or a decision entry, use the conversation for what the prose leaves out —
 proposing the field that was forgotten is the point, since what is worth tracking is learned by
 watching it get tracked.
 
@@ -185,15 +185,15 @@ watching it get tracked.
 ## 6. Standing obligations — every role
 
 - **Cite by number.** `spec §7.3`, `STYLE.md §9.1`, `D-014`. A claim with a reference is falsifiable.
-- **Do not invent a convention** for anything `STYLE.md` §13 defers or spec §13 leaves open. Raise
+- **Do not invent a convention** for anything `STYLE.md` §13 defers or spec §11 leaves open. Raise
   it instead. Those two lists are deliberate holes, not oversights.
-- **Milestone-1 restrictions live in the type checker, not the grammar** (D-018). Do not propose
-  grammar changes that enforce them.
+- **The grammar grows each milestone** (D-051). Do not propose grammar for a construct ahead of
+  the milestone that brings it, or a checker-side gate for one the grammar does not have.
 - **Flag drift between documents; do not silently pick a side.**
-- **When a real alternative was weighed, propose a `DECISIONS.md` entry** using the template. Never
+- **When a real alternative was weighed, propose a decision entry** using the template. Never
   edit a `Decided` entry in place — supersede it.
-- **Do not number a decision until it is written into `DECISIONS.md`.** In discussion and notes it is
-  `DR-OWED-<source>-NN` (`DECISIONS.md` *Notes on use*). IDs are assigned in the order entries land.
+- **Do not number a decision until its entry is written.** In discussion and notes it is
+  `DR-OWED-<source>-NN` (`docs/decisions/README.md` *Notes on use*). IDs are assigned in the order entries land.
 - **`PROJECT.md` log fields are fixed** (Did / Worked / Didn't / Friction / Stubbed / Next). Failures
   are the most valuable part of that file and are never removed or softened.
 - **The `technique-index` skill applies** in `/mentor` and `/teacher`, and unprompted whenever an
@@ -337,6 +337,6 @@ programmer confirms the release. Below 7, the packet stays open.
 
 ---
 
-See `DECISIONS.md` D-023 for why this file exists and what it rejected, D-041 for the push and
+See D-023 for why this file exists and what it rejected, D-041 for the push and
 review workflow §5.3 and §7 assume, D-042 for `/ground-up`, and D-043
 for why this file is tracked.

@@ -1,6 +1,8 @@
-# Krama Transpiler — Design Notes, Session 06
+# Krama Transpiler — Design Notes, Session 06 [stale]
 
 **Date:** 2026-08-12
+**Stale:** 2026-12-04 — consolidated into spec v1, which spec v2 replaces (D-048). Kept readable for
+review; not quotable as authority (`aside-notes-04` §6).
 **Status:** Pre-implementation. Specification closed for milestone 1. No code written.
 **Scope:** Final blocking answers; `program` production resolved; differential interpreter
 explained.

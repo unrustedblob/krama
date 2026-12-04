@@ -15,16 +15,16 @@ enum FatalPath {
 // using the `FATAL` macro
 [[noreturn]] void fatal(enum FatalPath action, const char *msg, ...);
 
-// Macro to wrap the call to `fatal`
-//   call-site capture + stringification
+// Wrap the call to `fatal`; call-site capture + stringification; `fatal_path`
+// read twice
 #define FATAL(cond, fatal_path, ...)                                                   \
         do {                                                                           \
                 if ((cond)) {                                                          \
                         fprintf(stderr, "%s::%s::%d :", __FILE__, __func__, __LINE__); \
-                        if (fatal_path == FATAL_PATH_ABORT) {                          \
+                        if ((fatal_path) == FATAL_PATH_ABORT) {                        \
                                 fprintf(stderr, "\nCondition: ( %s )\n", #cond);       \
                         }                                                              \
-                        fatal(fatal_path, __VA_ARGS__);                                \
+                        fatal((fatal_path), __VA_ARGS__);                              \
                 }                                                                      \
         } while (false)
 

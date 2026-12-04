@@ -1,6 +1,10 @@
-# Krama — Lexer first: design of the first iteration
+# Krama — Lexer first: design of the first iteration [stale]
 
 **Date:** 2026-09-21
+**Stale:** 2026-12-04 — §8 reconciles against spec v1's token set, which spec v2 replaces (D-048).
+The live parts — the token-buffer bound, the first-character rule, the error format, stop-at-first —
+return as a new note when the lexer stage needs them. Kept readable for review; not quotable as
+authority (`aside-notes-04` §6).
 **Status:** Discussion record. **Not normative.** Nothing here is recorded in `DECISIONS.md` yet —
 §9 lists what is queued.
 

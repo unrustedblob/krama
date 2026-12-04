@@ -1,6 +1,8 @@
-# Krama — Milestone 2 Design Discussion
+# Krama — Milestone 2 Design Discussion [stale]
 
 **Date:** 2026-08-20
+**Stale:** 2026-12-04 — its "milestone 2" and its "spec v2" predate the descope; D-048 redefined
+both. Kept readable for review; not quotable as authority (`aside-notes-04` §6).
 **Status:** Discussion record. Not normative. Input to `krama-spec-v2.md`.
 **Context:** Written during a break from Arena implementation. No code produced; language surface only.
 
