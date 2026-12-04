@@ -13,15 +13,13 @@
 int main(int argc, char *argv[])
 {
         int exit_status = KRM_EXIT_ERR_UNKNOWN;
-        const char *path = nullptr;
 
-        if (argc == 2) {
-                path = argv[1];
-        } else {
+        if (argc != 2) {
                 fprintf(stderr, "Usage error: %s\n",
                         (argc < 2) ? "No file provided" : "Too many arguments");
                 return KRM_EXIT_ERR_USAGE;
         }
+        const char *path = argv[1];
 
         FILE *fp = fopen(path, "rb");
         if (!fp) {
@@ -41,6 +39,10 @@ int main(int argc, char *argv[])
                 goto cleanup_file;
         }
 
+        static_assert(sizeof(off_t) <= sizeof(size_t), "Unsafe to cast st_size to size_t");
+
+        // File is regular, st_size is its count of bytes, width checked by
+        // static_assert above
         size_t file_sz = (size_t)stat_buf.st_size;
         char *buf = malloc(file_sz + 1);
         if (!buf) {

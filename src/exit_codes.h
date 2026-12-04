@@ -1,4 +1,6 @@
-// [PUBLIC] kramac's exit statuses — the contract between this binary and
+// Public Contract
+// ---------------
+// kramac's exit statuses — the contract between this binary and
 // whatever runs it. The test driver parses this file to extract the exit codes
 // on every run; keep to these rules or its map goes wrong.
 //
@@ -46,7 +48,7 @@ enum KRMExitStatus {
         // dies on SIGABRT and never returns a status here
         KRM_EXIT_ERR_INTERNAL,
 
-        // [NOTE] All exit-error codes to be added before this one
+        // NOTE: All exit-error codes to be added before this one
         //
         // No test fixtures should assert this as its value would change as and
         // when errors are introduced. Failure that finds no matching class
