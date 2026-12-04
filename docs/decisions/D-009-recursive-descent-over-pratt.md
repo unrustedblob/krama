@@ -1,6 +1,6 @@
 # D-009 — Cascading recursive descent over Pratt
 
-**Status:** Decided · **Session:** 02 · **Spec:** §10.2
+**Status:** Clobbered by D-048 · **Session:** 02 · **Spec:** §10.2
 
 **Decided.** One parser function per precedence level, mapping one-to-one onto the precedence table.
 

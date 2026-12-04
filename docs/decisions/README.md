@@ -32,16 +32,18 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-005 | Spans on every token | Decided | 01 |
 | D-006 | Verification scope: semantics + interpreter + properties | Decided | 01 |
 | D-007 | No implicit conversion anywhere | Decided | 02 |
-| D-008 | Type-directed `@print`, not fixed format specifiers | Decided | 02 |
-| D-009 | Cascading recursive descent over Pratt | Decided | 02 |
-| D-010 | Iterative EBNF plus a separate associativity table | Decided | 02 |
+| D-008 | Type-directed `@print`, not fixed format specifiers | Clobbered by D-048 | 02 |
+| D-009 | Cascading recursive descent over Pratt | Clobbered by D-048 | 02 |
+| D-010 | Iterative EBNF plus a separate associativity table | Clobbered by D-048 | 02 |
 | D-011 | Fixed-width types, defined by spec not host | Decided | 03 |
-| D-012 | `#` line comments | Decided | 04 |
-| D-013 | `/` has no integer signature | Decided | 04 |
-| D-014 | Euclidean division for `//` and `%` | Decided | 05 |
-| D-015 | Trap on integer division faults | Decided | 05 |
-| D-016 | `@` prefix denotes the intrinsic namespace | Decided | 05 |
-| D-017 | Single unary minus, not recursive | Decided | 06 |
+| D-008 | Type-directed `@print`, not fixed format specifiers | Clobbered by D-048 | 02 |
+| D-009 | Cascading recursive descent over Pratt | Clobbered by D-048 | 02 |
+| D-012 | `#` line comments | Clobbered by D-057 | 04 |
+| D-013 | `/` has no integer signature | Clobbered by D-048 | 04 |
+| D-014 | Euclidean division for `//` and `%` | Clobbered by D-048 | 05 |
+| D-015 | Trap on integer division faults | Clobbered by D-048 | 05 |
+| D-016 | `@` prefix denotes the intrinsic namespace | Clobbered by D-048 | 05 |
+| D-017 | Single unary minus, not recursive | Clobbered by D-048 | 06 |
 | D-018 | Milestone restrictions live in the checker, not the grammar | Superseded by D-051 | 06 |
 | D-019 | Transpiler source targets C23 | Decided | 07 |
 | D-020 | Emitted C standard | Superseded by D-065 | 07 |

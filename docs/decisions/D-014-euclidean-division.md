@@ -1,6 +1,6 @@
 # D-014 — Euclidean division for `//` and `%`
 
-**Status:** Decided · **Session:** 05 · **Spec:** §7
+**Status:** Clobbered by D-048 · **Session:** 05 · **Spec:** §7
 
 **Decided.** `//` and `%` yield the unique `(q, r)` with `a = qb + r` and `0 ≤ r < |b|`. The
 remainder is always non-negative.
