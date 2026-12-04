@@ -28,11 +28,11 @@ build: add fmt, fmt_check and check targets
   whole line, prefix included.
 - **Lowercase after the colon.** No trailing period.
 - **`type` is mandatory.** No bare subjects.
-- **`scope` is used when it adds information.** Include it when the change sits within a pipeline
-  phase (see *Scopes*). Omit it when the type already says where — `build: ...`, not
-  `build(build): ...`.
-- **No issue numbers in the subject.** They go in trailers (see *Trailers*). A scope names a phase;
-  `fix(#2)` gives it a second meaning and loses the phase.
+- **`scope` is used when it adds information.** Include it when the change sits within one part of
+  the tree that has a scope (see *Scopes*). Omit it when the type already says where — `build: ...`,
+  not `build(build): ...`.
+- **No issue numbers in the subject.** They go in trailers (see *Trailers*). A scope names a part of
+  the tree; `fix(#2)` gives it a second meaning and loses the part.
 - **Merge commits** use a different subject format — see *Merging*.
 
 ### Body
@@ -48,14 +48,15 @@ build: add fmt, fmt_check and check targets
 Highest-value case: code that looks wrong but is not.
 
 ```
-fix(rt): avoid forming |b| in Euclidean adjustment
+build: refuse the push when listing commits fails
 
-Computing abs(b) overflows when b == INT32_MIN, which is UB and
-would defeat the point of the trap. The adjustment now branches on
-the sign of b and adds or subtracts b directly, never producing an
-absolute value.
+A remote given as a path with a space split into several arguments,
+rev-list failed, and the hook read its empty output as nothing to
+check. Arguments now go to rev-list whole, and a failed listing
+refuses the push, as D-045 requires.
 
-Refs: D-014
+Refs: D-045
+Closes: #26
 ```
 
 ### The `commit-msg` hook
@@ -96,41 +97,38 @@ The hooks run only once wired into a clone — see the README's *Setup*.
 | `build` | Makefile, compiler flags, hooks, tooling |
 | `perf` | Measured performance change — not speculative |
 | `chore` | Housekeeping with no source effect (.gitignore, file moves) |
+| `cull` | Removes code, tests or build steps that nothing built needs, with no replacement. Behavior shrinks; nothing is rewritten |
 | `learn` | Work under `learn/` — packets, exercises, summaries, ledger rows |
 | `wip` | Local-only work in progress. Never pushed — `reset --soft` or squash it into logical commits first (see *Pushing*) |
 
 `refactor` means behavior is unchanged and tests are untouched. If tests changed, it is `feat` or
 `fix`.
 
+`cull` replaces nothing. If something takes the removed code's place, it is `refactor`, `feat` or
+`fix`. Removing documentation stays `docs`.
+
 ---
 
-## Scopes — pipeline phases
+## Scopes
 
 Optional (see *Subject line*), but when used, drawn **only** from this table. A closed vocabulary is
-what makes `git log --grep="(lex"` find every lexer commit; a new word needs a new row, not an
-ad-hoc spelling (`feat(token)` is `feat(lex)`).
+what makes `git log --grep="(cli"` find every entry-point commit; a new word needs a new row, not
+an ad-hoc spelling (`feat(args)` is `feat(cli)`).
+
+A scope names a part of the tree that exists. It enters with the first commit whose code it names,
+as a row here and in the `commit-msg` hook's copy, in that same commit (D-074).
 
 | Scope | Covers |
 |---|---|
-| `lex` | Scanner, tokens, spans |
-| `parse` | Parser, grammar |
-| `ast` | Node definitions, tree construction, walking |
-| `check` | Type checker, milestone restrictions, semantic diagnostics |
-| `codegen` | C emission, `#line` directives, format synthesis |
-| `interp` | Tree-walking interpreter (`--interpret`) |
-| `rt` | Emitted runtime — traps, division helpers |
-| `arena` | Allocator |
-| `cli` | Entry point, argument parsing, exit codes, stage flags |
-| `diag` | Diagnostic formatting and reporting machinery |
-| `test` | Test corpus, driver, property tests |
-| `spec` | Specification and decision documents |
+| `cli` | Entry point, argument parsing, exit codes |
+| `test` | Test corpus and driver |
 
-Two scopes are allowed when a change genuinely spans phases: `feat(lex,parse): ...`. Three means the
+Two scopes are allowed when a change genuinely spans both: `feat(cli,test): ...`. Three means the
 commit should be split.
 
 No `build` scope: the `build` type already says where. `test(test)` is redundant for the same
-reason — write `test: ...` for a change to the test driver itself, and `test(rt): ...` for tests of
-another phase.
+reason — write `test: ...` for a change to the test driver itself, and `test(cli): ...` for tests of
+another part.
 
 `learn` never takes a scope, for the same reason as `build`: the type already says where. Topics are
 folders, not scopes — the branch name already carries the topic and packet. A change to CLAUDE.md
@@ -177,8 +175,8 @@ m<N>/<stage>
 ```
 
 - `<N>` — milestone number. `<stage>` — the component or goal being worked on.
-- **Lowercase, hyphen-separated words:** `m1/ast-nodes`, `m2/structs`.
-- **At most two components**, comma-separated, mirroring scopes: `m2/lex,parse`. Three means the
+- **Lowercase, hyphen-separated words:** `m1/cli-args`, `m1/workflow-2`.
+- **At most two components**, comma-separated, mirroring scopes: `m1/cli,test`. Three means the
   branch should be split — a branch covering too much is the same problem as a commit covering too
   much, one level up.
 - The branch name is used **verbatim** as the merge commit label (see *Merging*), so the spelling
@@ -288,15 +286,27 @@ A branch merges into `main` only when all of these hold, in this order:
   commits, not here; mentioning them in the body is harmless.
 
 ```
-m1/arena: add bump allocator over chained blocks
+m1/cli-args: take a source path, add exit codes and harness
 
-Arena backs AST allocation for the lifetime of a compilation. Each
-block keeps its header and buffer as separate allocations. Padding
-is computed from the cursor, never rounded up, and fit tests are
-subtractive so no size arithmetic can wrap. Zero-size requests abort:
-they can only come from a transpiler bug.
+main takes exactly one path and exits with an owned class from
+src/exit_codes.h (D-035); a directory is detected with fstat +
+S_ISREG, making the transpiler POSIX.1-2008 (D-038). Three builds
+with three object trees; check now compiles main.c.
 
-Refs: D-003, D-027, D-028, D-029
+The test driver's parts 1-2 are in: pre-checks, parsing
+exit_codes.h for the exit-code map (D-039), and manifest
+validation. Reviewed as r001 (#16-#20). Python floor 3.13
+(D-040); STYLE.md 1.6 adds the Python row.
+
+Cut short: fixtures, the runner and Makefile part B wait for the
+new syntax from the M1 descope. main's argument contract is
+untested until then (PROJECT.md, Deliberately incomplete).
+#21 tracks the --dump-exit-codes cross-check.
+
+Last merge under D-030; merged without the rebase step so the
+review issues keep their commit links.
+
+Refs: D-035, D-038, D-039, D-040
 ```
 
 ### Reading the history
@@ -369,46 +379,74 @@ different granularity, no overlap.
 
 ## Examples
 
-```
-feat(ast): define expression node inventory
-
-Tagged union over a node-kind enum, arena-allocated. Evaluation
-logic is deliberately excluded so codegen and the interpreter stay
-independent walks over the tag.
-
-Refs: D-002, D-003
-```
+From the history.
 
 ```
-test(rt): add Euclidean division property tests
+feat(cli): take a source path, add exit codes
 
-Covers a == (a // b) * b + (a % b) and 0 <= a % b < |b| over random
-pairs, with INT32_MIN, b == -1, and negative divisors forced in.
-Uniqueness of (q, r) means these two properties fully characterize
-correctness.
+main takes exactly one argument, the path to a source file,
+replacing the hardcoded absolute path. Any other argument count
+is a usage error.
 
-Refs: D-014
+Exit statuses move into src/exit_codes.h, the binary's public
+contract with whatever runs it. Classes are cut by whose fault a
+failure is, not by which call failed:
+
+  USAGE     invoked wrongly; nothing was read
+  INPUT     the path is wrong: missing, or not a regular file
+  OOM       an allocation failed
+  ENV       the environment failed under us
+  INTERNAL  kramac itself is wrong
+  UNKNOWN   no class matched; never asserted by a fixture
+
+1 is skipped: sanitized builds exit 1, and the harness must tell
+a sanitizer catch from a verdict. fatal() exited 1 on its exit
+path until now, so it moves to INTERNAL here.
+
+A directory argument opens fine on Linux and used to surface as
+a failed allocation, misreported as OOM. fstat and S_ISREG now
+catch it as INPUT (D-038), and st_size replaces fseek, ftell and
+rewind, taking two failure paths with them.
+
+The harness does not exist yet, so nothing here is exercised by
+make check beyond compilation. It lands in the next commit.
+Nothing is skipped or stubbed; the driver simply is not written.
+
+PROJECT.md drops the hardcoded-path row.
+
+Refs: D-035, D-038
 ```
 
 ```
-fix(lex): report span of unterminated token, not end of file
+build: check commit types and scopes by vocabulary
 
-Closes: #2
+The strict pattern could fail on a subject that no specific check
+explained, and the hook then accepted it: an uppercase, underscored
+or numeric scope, or any word outside the Scopes table. COMMITS.md
+makes scopes a closed vocabulary, so each scope is now checked
+against that table. That one check covers all of those cases, and
+the same section's other rules join it: no scope on build or learn,
+no test scope on a test commit, no repeated scope.
+
+Subjects ending in sentence punctuation are rejected, for merges as
+well as ordinary commits. Lowercase after the colon and imperative
+mood stay with the author, as COMMITS.md now records.
+
+Colour is used only when stderr is a terminal and NO_COLOR is unset,
+so escape codes don't reach clients that can't show them.
+
+Closes: #24
+Closes: #25
 ```
 
 ```
-build: add sanitizer target to Makefile
-```
+docs: record D-045, the pre-push rule
 
-```
-docs(spec): correct unary minus wording in section 4.4
+pre-push keeps one job: refuse local-only markers on outgoing
+commits. Validating subjects stays with commit-msg, and a listing
+that fails refuses the push.
 
-"Single unary minus" was being read as banning a - -b, which is
-legal. Made the four cases explicit.
-```
-
-```
-refactor(parse): extract operand loop from additive and multiplicative
+Refs: D-041, D-045
 ```
 
 ---
