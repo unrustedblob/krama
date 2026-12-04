@@ -98,6 +98,7 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-071 | Emitted C is compared after clang-format normalizes both sides | Decided | 27 |
 | D-072 | Clobbered means removable; superseded means the reasoning carries on | Decided | 28 |
 | D-073 | STYLE.md records only what the code exercises | Decided | 28 |
+| D-074 | Commit scopes name only parts of the tree that exist | Decided | 28 |
 
 **Status values:** `Decided` · `Deferred` · `Superseded by D-###` · `Clobbered by D-###` · `Reopened`
 
