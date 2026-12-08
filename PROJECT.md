@@ -10,14 +10,9 @@
 **Milestone:** 1 — descoped (D-048). Spec v2 is the reference: one `fn main() i32:` stub with `let`
 bindings and a `return`, emitting C99-intersection C (D-065). Spec v1 is frozen and `[obsolete]`.
 
-**Working on:** `m1/descope`, cut from `main` at `ac5a69c`. Complete; merging next. Landed:
-- the descope notes (`krama-notes-25` to `-28`, asides 02, 04, 05);
-- the decisions split into `docs/decisions/` (D-046), and D-047 to D-074;
-- the arena cull (D-052, tag `archive/arena-1`);
-- spec v2, and the v1 clobber sweep (D-072); `[stale]` tags on notes 01–08 and 11;
-- STYLE.md 1.12 (D-073) and CLAUDE.md 1.6;
-- COMMITS.md: the `cull` type, scopes cut to `cli` and `test` (D-074), the hook in step;
-- `src/` in line with STYLE.md 1.12.
+**Working on:** `m1/dump-exit-codes`, cut from `main` at `869d441`. kramac gains
+`--dump-exit-codes` (D-075): the exit-code table by value, filled by designated initializers, so the
+harness can cross-check its parse of `exit_codes.h` (#21).
 
 **Blocked on:** -
 
@@ -26,12 +21,9 @@ kramac-san built from clean under STYLE.md §12's flags. The gate does not yet r
 either binary.
 
 **Next up:**
-1. Merge `m1/descope` with `--no-ff`; delete the remote branch.
-
-Still to confirm:
-- the arena issues (#11 and any others) show *closed as not planned*;
-- from the `ground-up` merge: the D-041 issue shows `closed`, the remote branch is deleted, and
-  r001's #17–#20 are closed.
+1. `src/exit_codes.c` and the flag in `main`.
+2. Spec §9: the flag beside the source path.
+3. Merge with `--no-ff`; delete the remote branch.
 
 **Paused packet:** `git/remote-tracking` (score 5) — the lab in `learn/git/remote-tracking/README.md`,
 accepted 2026-10-21 and put on hold 2026-10-23. Nothing waits on it now that D-041 answered Rule 4's
@@ -40,17 +32,17 @@ scope; it conflicts with `portability/portability-layers` (open) under the one-a
 sits underneath it, as do the newly queued `name-mangling` and `c23-constexpr`. The rest of the
 track is in `learn/README.md`.
 
-Then, after `m1/descope`:
+Then, after `m1/dump-exit-codes`:
 
-- **The harness remainder** — `tests/stage/args/` with its six cases written in the new syntax, the
-  runner (`krama-notes-20` Appendix A.3), and Makefile part B wiring the harness into `check`. The
-  compile check needs clang-19 alongside GCC 14 (D-066, D-067), and the comparison needs
-  clang-format-19 (D-071).
+- **The harness remainder** — `tests/stage/args/` with its cases written in the new syntax, plus
+  the flag's two cases; the runner (`krama-notes-20` Appendix A.3); the #21 cross-check, comparing
+  names in both directions; and Makefile part B wiring the harness into `check`, naming
+  clang-format-19. Each check gets a planted fault and is watched going red before its green is
+  trusted (Friction 2026-09-18, 2026-12-04). The compile check needs clang-19 alongside GCC 14
+  (D-066, D-067); the comparison needs clang-format-19 (D-071).
 - **`m1/fatal-cleanup`** — the `KRM_FATAL_*` rename and the macro-prefix convention; `fatal`'s
   scope, `KRMExitStatus`'s spelling, and `fatal` being uncalled with an exit path that always exits
   `INTERNAL` (`krama-notes-28` items 81–83).
-- **Editor** — commit or ignore `.helix/`; one clang-format binary for Helix and `make fmt`
-  (items 84–85).
 
 **Deliberately incomplete** —
 
@@ -60,7 +52,7 @@ Then, after `m1/descope`:
 | `tests/` — output volume | Full per-assertion output on every run | A quiet mode reducing a pass to `N / Total Passed` would make a full gate run read as a short checklist. Cosmetic until the corpus grows |
 | Hooks — `pre-commit` | Absent. `commit-msg` and `pre-push` are built | COMMITS.md *Notes — deferred* carries the intended shape: build and format check only. Waits until the other two are habitual |
 | `src/main.c` — argument contract | **Untested.** The harness validates manifests but has no runner, no fixtures, and is not in `make check`; commit 4's one-commit window stays open | The harness-remainder branch, after the descope. The fixtures need the new syntax |
-| `tests/harness/kramat.py` — header parser | Light: no enum scoping, no rejection of unknown lines inside the enum, no trailing comments. A misspelled enumerator compiles and silently shifts later values | Closed by the `--dump-exit-codes` cross-check, #21 (D-039). `exit_codes.h`'s header comment states the format rules meanwhile |
+| `tests/harness/kramat.py` — header parser | Light: no enum scoping, no rejection of unknown lines inside the enum, no trailing comments. A misspelled enumerator compiles and silently shifts later values | Closed by the `--dump-exit-codes` cross-check, #21 (D-039, D-075), on the harness-remainder branch. `exit_codes.h`'s header comment states the format rules meanwhile |
 | `tests/harness/kramat.py` — repository root | Taken as two levels above the driver file | Revisit whenever the directory structure changes (`krama-notes-19` §5.4) |
 | `tests/harness/kramat.py` — per-case timeout | Absent; a hanging case stalls the run | A hang is loud, not silent. Add one on the first hang (`krama-notes-19` §7) |
 | `tests/harness/kramat.py` — stdout | Unchecked under `expected = "#none"`, and `main` still dumps the file | stdout gets real coverage with `.expected` files; the dump goes with the lexer (`krama-notes-18` §7.4) |

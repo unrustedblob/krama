@@ -99,6 +99,7 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-072 | Clobbered means removable; superseded means the reasoning carries on | Decided | 28 |
 | D-073 | STYLE.md records only what the code exercises | Decided | 28 |
 | D-074 | Commit scopes name only parts of the tree that exist | Decided | 28 |
+| D-075 | `--dump-exit-codes` prints the exit-code table; the cross-check lands before `--lex` | Decided | 29 |
 
 **Status values:** `Decided` · `Deferred` · `Superseded by D-###` · `Clobbered by D-###` · `Reopened`
 
