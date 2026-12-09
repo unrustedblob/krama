@@ -24,4 +24,12 @@ as a glob.
 Looks like `ls *` runs a chain of common/useful options in cwd.
 
 
+## Stage 2
+
+### Prediction
+
+`ls a -l`: Prints the long list format for `a`
+
+`POSIXLY_CORRECT=1 ls a -l`: Give an error of unknown option `a` or that its not
+a valid option format
 
