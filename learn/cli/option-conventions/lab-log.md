@@ -28,8 +28,23 @@ Looks like `ls *` runs a chain of common/useful options in cwd.
 
 ### Prediction
 
-`ls a -l`: Prints the long list format for `a`
+1. `ls a -l`: Prints the long list format for `a`
 
-`POSIXLY_CORRECT=1 ls a -l`: Give an error of unknown option `a` or that its not
+2. `POSIXLY_CORRECT=1 ls a -l`: Give an error of unknown option `a` or that its not
 a valid option format
+
+1 was correct, 2 was incorrect, since `a` is not an option it treats it as an
+operand and since operands must follow options, `-l` is also an operand not an
+option. Though this incorrect prediction points more to my lack of knowledge
+regarding `ls` than of oprion parsing.
+
+### Question
+
+Which guideline does the first one break, and what did GNU have to do to argv to
+make it work? (Guide question 2.)
+
+### Ans
+
+The first one breaks guideline 9. GNU reorders `argv` so that it behaves as if
+all options were placed before the operand.
 
