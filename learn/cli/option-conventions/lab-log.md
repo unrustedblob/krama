@@ -48,3 +48,31 @@ make it work? (Guide question 2.)
 The first one breaks guideline 9. GNU reorders `argv` so that it behaves as if
 all options were placed before the operand.
 
+
+## Stage 3
+
+### Prediction
+
+1. `verbose` as the long option with operand `x`
+2. `verbose` as the long optiop with operand `x`
+3. Does not recognize option `ver`. `x` as the operand
+4. `version` as the long option with operand `x`
+
+All corect except (3) which was partially right; didn't mention that it says the
+option is ambiguous.
+
+### Question
+
+A script written against (2) worked. A new option arrived in (3). What happened
+to the script, and who is at fault? Find the same story in gitcli(7).
+
+### Ans
+
+The script breaks since `ver` is an ambiguous option in (3). The fault is with
+the script since the `getopt` contract states that the abbreviation must be
+unique; implies it rests with the user not `getopt`.
+In gitcli(7), this is explained with the `--option`, `--opt` story. It mentions
+to use the full name in scripts so the ambiguity problem goes away but it
+(should be) fine for manual interaction.
+
+
