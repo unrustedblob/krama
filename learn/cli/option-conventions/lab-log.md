@@ -85,6 +85,10 @@ to use the full name in scripts so the ambiguity problem goes away but it
 
 ### Prediction
 
+1. `color` long option with `always` as the argument and `x` is the operand
+2. `color` long option with both `always` and `x` as operands
+3. Error as `color` needs an option-argument. `always`, `x` as operands
+
 **Post Run**
 
 ### Question
