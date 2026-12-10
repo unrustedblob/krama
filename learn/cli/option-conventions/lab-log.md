@@ -5,7 +5,9 @@
 
 `ls *` prints a list of all files in cwd.
 
-**Incorrect** Inetersting, it outputs something like `ls -l` but without the `-l`
+**Post Run**
+
+Incorrect. Inetersting, it outputs something like `ls -l` but without the `-l`
 file...
 
 ### Question
@@ -33,6 +35,8 @@ Looks like `ls *` runs a chain of common/useful options in cwd.
 2. `POSIXLY_CORRECT=1 ls a -l`: Give an error of unknown option `a` or that its not
 a valid option format
 
+**Post Run**
+
 1 was correct, 2 was incorrect, since `a` is not an option it treats it as an
 operand and since operands must follow options, `-l` is also an operand not an
 option. Though this incorrect prediction points more to my lack of knowledge
@@ -58,6 +62,8 @@ all options were placed before the operand.
 3. Does not recognize option `ver`. `x` as the operand
 4. `version` as the long option with operand `x`
 
+**Post Run**
+
 All corect except (3) which was partially right; didn't mention that it says the
 option is ambiguous.
 
@@ -75,4 +81,12 @@ In gitcli(7), this is explained with the `--option`, `--opt` story. It mentions
 to use the full name in scripts so the ambiguity problem goes away but it
 (should be) fine for manual interaction.
 
+## Stage 4
 
+### Prediction
+
+**Post Run**
+
+### Question
+
+### Ans
