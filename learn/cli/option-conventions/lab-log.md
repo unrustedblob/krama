@@ -154,3 +154,13 @@ questions 3 and 4.)
 Only one `-l` was parsed as an option. The second one was parsed as an operand,
 the lone `--` terminates "option lookup", the first `l` belongs to the `getopt`
 command as an option argument for `-o`
+
+## Stage 7
+
+### Prediction
+
+1. Unknown option.
+2. Unknown option.
+3. Unknown option.
+4. Unknown option.
+5. Unknown option.
