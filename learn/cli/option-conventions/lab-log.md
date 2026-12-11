@@ -105,3 +105,17 @@ guideline rules this out?
 option-argument is optional there is no deterministic way to know if `always`
 was meant to be an operand or the argument. The POSIX guideline 7 makes optional
 arguments mandatory so this is avoided entirely.
+
+## Stage 5
+
+### Prediction
+
+1. `-l -v -- a`
+2. `-l -v 'x' -- a`
+3. `-v 'lx' -- a`
+
+**Post Run**
+
+### Question
+
+### Ans
