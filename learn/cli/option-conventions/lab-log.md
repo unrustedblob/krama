@@ -146,4 +146,11 @@ operrand.
 
 ### Question
 
+In (5), how many -l options were parsed, and what became of the rest? (Guide
+questions 3 and 4.)
+
 ### Ans
+
+Only one `-l` was parsed as an option. The second one was parsed as an operand,
+the lone `--` terminates "option lookup", the first `l` belongs to the `getopt`
+command as an option argument for `-o`
