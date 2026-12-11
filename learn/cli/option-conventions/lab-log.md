@@ -129,3 +129,21 @@ In (3) `lx` is the option argument to `v`. The reader would have to know if the
 options took arguments and figure out from there what the arguments are. They
 also need to know the "description" of each option which is not entirely clear
 from just the single letter.
+
+## Stage 6
+
+### Prediction
+
+1. `hi`. The `hi` from `echo` is piped to `cat`s' `stdin` which it ouputs because
+of the line `-` option.
+2. Unknown option `-l`.
+3. Prints the contents of file `-l` which is empty
+4. `from stdin` in `stdoiu`, same reason as (1).
+5. `-l -- -l`, parsed the first `-l` as an option and the second one as an
+operrand.
+
+**Post Run**
+
+### Question
+
+### Ans
