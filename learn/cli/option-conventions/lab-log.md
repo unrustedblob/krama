@@ -164,3 +164,35 @@ command as an option argument for `-o`
 3. Unknown option.
 4. Unknown option.
 5. Unknown option.
+
+**Post Run**
+
+Assumed exit status of 2 for all of them. The 5 of them did fail with unknown
+option but `ls` and `python` exited 2 while `cat` and `gcc` exited 1 and `git`
+exited 129
+
+### Question
+
+Did any of them treat it as a file name? Which exit statuses agree with each
+other, and how does kramac's KRM_EXIT_ERR_USAGE (2, D-035) sit among them?
+
+### Ans
+
+None of them treated it as a file name. `ls` and `python3` exit 2, `gcc` and
+`cat` exit 1 and `git` exits 129. `kramac` agrees with `ls`/`python3`.
+
+### The Curious Case of `gcc`
+
+Initially when running it after the prediction, I put in the non-typo version
+(I typo-ed the typo) and ran `gcc --dump-exit-codes` which unsurprisinlgy failed
+but surprisingly did not mention `gcc: error: unrecognozed command-line option ...`
+but instead just said `gcc: fatal error: no input files` - somewhoe it recognized
+or "matched" `--dump-exit-codes` to something. I checked `gcc --help` and there
+are is a `-pass-exit-codes` and some `--dump*` options (*  is wildcard), given
+the rules not sure how this works out.
+
+Assuming `gcc` uses `getopt_long_only` (becaause a lot of their options are just
+`-long-option-here` (single quote)) I still can't gauge how that could be parsed.
+
+Note, using the typo version `--dmp-exit-codes` does result in the "unknown
+command-line option" output.
