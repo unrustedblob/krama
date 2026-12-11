@@ -116,6 +116,16 @@ arguments mandatory so this is avoided entirely.
 
 **Post Run**
 
+All correct
+
 ### Question
 
+In (3), what is lx? What does grouping cost the reader of a command line, and
+would kramac need it if it never has short options?
+
 ### Ans
+
+In (3) `lx` is the option argument to `v`. The reader would have to know if the
+options took arguments and figure out from there what the arguments are. They
+also need to know the "description" of each option which is not entirely clear
+from just the single letter.
