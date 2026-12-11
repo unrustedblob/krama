@@ -90,7 +90,18 @@ to use the full name in scripts so the ambiguity problem goes away but it
 3. Error as `color` needs an option-argument. `always`, `x` as operands
 
 **Post Run**
+(1), (2) correct, (3) incorect, not an error; `always` is parsed as the
+option-argument; lines up with guideline 7 of POSIX, since it's mandatory, it has
+to be the argument. 
 
 ### Question
 
+Where did always go in (2), and why can a parser not do better? Which POSIX
+guideline rules this out?
+
 ### Ans
+
+`always` got parsed as an operand instead of an option-argument. Since the
+option-argument is optional there is no deterministic way to know if `always`
+was meant to be an operand or the argument. The POSIX guideline 7 makes optional
+arguments mandatory so this is avoided entirely.
