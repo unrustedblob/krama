@@ -200,3 +200,37 @@ Write `summary.md`, in your own words, a page at most:
 
 The summary feeds DR-OWED-29-01 and its answers to items 22–24 of the session that opened this
 packet. It is reviewed with the log; the check set is held back until then (CLAUDE.md §8.5).
+
+---
+
+## Check set
+
+Issued 2026-12-15, once every *concept* finding from the review was settled
+(CLAUDE.md §8.5). Answer in `check-set.md` in this folder, citing each question
+by number, in your own words and with the reasoning shown. Each question names
+the level it probes. The score is the highest level answered solidly with every
+level below it also solid.
+
+1. **[5–6]** `sort -o out.txt in.txt` and `sort in.txt -o out.txt`. Name the
+   role of each argument (option, option-argument, operand) under POSIX, then
+   under GNU. Where do the two readings differ, and why?
+2. **[5–6]** A directory holds `a`, `b` and a file named `-i`. What does `rm *`
+   do under GNU defaults, and under `POSIXLY_CORRECT=1`? Does the answer depend
+   on anything besides `rm`?
+3. **[7–8]** A tool `pack` takes a compression level that should default to 6
+   when the user gives none. Under kramac's convention, specify how a user asks
+   for level 9, what `pack --level a.txt` means, and how the default is reached.
+   Say which stage of the lab ruled out the obvious design.
+4. **[7–8]** A Makefile runs kramac on every file a glob finds. Someone adds
+   `-v.krm` to the directory. What does the build show under kramac's rules, how
+   does that differ from what `ls *` showed in stage 1, and what should the
+   Makefile pass instead?
+5. **[9–10]** Go's `flag` package treats `-name` and `--name` alike and has no
+   grouping. Give one situation where that model would serve kramac better than
+   its current convention, and one where it would be the wrong choice.
+6. **[9–10]** kramac makes a bare `--` a usage error so a later meaning stays
+   open. Argue the other side: who is hurt by that choice today, and with which
+   idiom? When would reserving `--` be the wrong call?
+7. **[9–10]** git needed `--end-of-options` because `--` already had a job.
+   Describe a future kramac command line that would put kramac in git's
+   position, and say which marker you would give which job.
