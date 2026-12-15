@@ -1,3 +1,23 @@
+## Tool Versions
+
+1. GNU bash - 5.2.37(1)
+2. ls - 9.7
+3. gcc - 14.2.0-19
+4. python3 - 3.13.5
+5. git - 2.47.3
+6. getopt - 2.41.5 
+
+## Guide Set
+
+1. Long options are a deviation from the guidelines and in usch cases the OPTIONS
+section in the help text should state so. `--dump-exit-codes` touches guideline 3
+of the conventions.
+3. The POISX guideline 10 states the first `--` which is not an option argument
+should be treated as the "end of options" marker. `git` uses the `--` to
+disambiguate revisions and paths and so cannot always be used to mark the end
+of options. `git` instead provides `--end-of-options` for this.
+
+
 ## Stage 1
 
 
@@ -9,6 +29,23 @@
 
 Incorrect. Inetersting, it outputs something like `ls -l` but without the `-l`
 file...
+
+**Post Review**
+
+The `*` is expanded by the shell before the call to `ls`. So `ls` is called like
+`ls a b -l`. With the GNU reordering it gets processed like `ls -l a b` which is
+why it prints only line for only `a` and `b` since the `-l` was consumed as an
+option.
+
+Notes:
+- Setting `POSIXLY_CORRECT=1` does not reorder the options/operands and so
+option parsing stops at `a` and `-l` is treated as an operand.
+- Setting `LC_ALL=C` along with `POSIXLY_CORRECT=1` sorts the expansioon of `*`
+based on the C locale so `-l` comes first, so it behaves the same as `ls *`
+wihtout both of them set.
+- Using `./*` expands to `./a ./b ./-l`, none of which are parsed as options
+- Using a lone `--` specifically means "option parsing stops here" so whatever
+`*` expands to are treated as operands
 
 ### Question
 
@@ -94,6 +131,9 @@ to use the full name in scripts so the ambiguity problem goes away but it
 option-argument; lines up with guideline 7 of POSIX, since it's mandatory, it has
 to be the argument. 
 
+`ls --color always` fails as it cannot find a file named "always" it isn;t being
+read as an option-argument. Exit status is 2
+
 ### Question
 
 Where did always go in (2), and why can a parser not do better? Which POSIX
@@ -128,21 +168,33 @@ would kramac need it if it never has short options?
 In (3) `lx` is the option argument to `v`. The reader would have to know if the
 options took arguments and figure out from there what the arguments are. They
 also need to know the "description" of each option which is not entirely clear
-from just the single letter.
+from just the single letter. `kramac` doesn't need grouping as it has no short
+arguments yet.
 
 ## Stage 6
 
 ### Prediction
 
 1. `hi`. The `hi` from `echo` is piped to `cat`s' `stdin` which it ouputs because
-of the line `-` option.
-2. Unknown option `-l`.
+of the line `-` --option-- **operand**.
+2. Exits 1. Unknown option `-l`.
 3. Prints the contents of file `-l` which is empty
 4. `from stdin` in `stdoiu`, same reason as (1).
 5. `-l -- -l`, parsed the first `-l` as an option and the second one as an
 operrand.
 
 **Post Run**
+
+> Missed recording, updated post review
+
+All correct
+
+**Post Review**
+
+Updates:
+
+1. Included missed record in "Post Run" section
+2. A line `-` is an operand not an option (POSIX guideline 13)
 
 ### Question
 
