@@ -17,6 +17,16 @@ Rows change status in place. A `declined` row is never removed (§8.3).
 - **Language** is filled in only when the scope includes `code`. Otherwise it is `—`.
 - A packet's branch is its path: `learn/<topic>/<packet>` (COMMITS.md *Learning branches*).
 
+**Packet folder.** Every packet folder holds these files, and the exercise code in whatever
+sub-folders it needs.
+
+- `README.md` — the packet: brief, guide set, reading, activity, summary specification, and the
+  check set once it is issued (DR-OWED-29-02).
+- `lab-log.md` — predictions, results, and answers to the guide set and the log questions.
+- `summary.md` — the written summary. It stays after the packet clears (D-070).
+- `check-set.md` — the answers to the check set, by question number (DR-OWED-29-02).
+- `review/rNNN.md` — one file for each review pass (DR-OWED-29-03).
+
 | Topic | Packet | Scope | Language | Status | Score | Dates | Notes |
 |---|---|---|---|---|---|---|---|
 | memory | alignment | code | C | queued | — | queued 2026-10-10 | Bump allocator over a `static` buffer, outside Krama. Named first candidate by D-042; in Friction 2026-08-21 and 2026-09-17. Unassessed |
@@ -30,4 +40,4 @@ Rows change status in place. A `declined` row is never removed (§8.3).
 | compilers | incremental-compiler-construction | — | — | declined | 6 | declined 2026-10-21 | Explained back and extended unprompted ("build drives the spec"); not compared with when it is the wrong approach. Declined: no formed language whose retrofitting cost could be weighed. `aside-notes-02` §11.1; PROJECT.md **Didn't**, 2026-10-20 → 2026-11-08 |
 | compilers | name-mangling | reading | — | queued | 6 | queued 2026-12-03 | Proposed prefixing every emitted identifier unprompted, decoupling Krama names from C keywords, libc names and reserved names. The first spelling was random, which would break D-050's emitted-C comparison, and reused the runtime's `KRM_`. Settled as `krmc_` (DR-OWED-26-02). Accepted; queued under the one-active-packet limit. Packet not yet written |
 | c | c23-constexpr | reading | — | queued | 6 | queued 2026-12-03 | Planned a constexpr table of `const char *`, which C23 forbids (pointers must be null); found the pointer-free `char[N][W]` form from *Modern C*, then tested the prediction that its compound-literal spelling needs N2819 (Clang 21) and moved to a named constexpr array. Scope: N3018's rationale against C++ constexpr. Packet not yet written |
-| cli | [option-conventions](cli/option-conventions/) | reading + lab | — | open | 6 | opened 2026-12-08 | Reached "a leading `-` is an option" unprompted and checked it against gcc and zig; held that GNU almost completely supports POSIX (it departs in three places). Surfaced by `m1/dump-exit-codes` (D-075, the first option). Feeds DR-OWED-29-01. Opened while `portability-layers` was open; that packet paused 2026-12-11 (CLAUDE.md §8.7) |
+| cli | [option-conventions](cli/option-conventions/) | reading + lab | — | cleared | 9 | opened 2026-12-08; cleared 2026-12-16 | Reached "a leading `-` is an option" unprompted and checked it against gcc and zig; held that GNU almost completely supports POSIX (it departs in three places). Surfaced by `m1/dump-exit-codes` (D-075, the first option). Feeds DR-OWED-29-01. Opened while `portability-layers` was open; that packet paused 2026-12-11 (CLAUDE.md §8.7). Cleared at 9 (6 at open): check-set bands 5–6 and 7–8 solid; 9–10 compared Go-style single-dash options and a `--` pass-through to `cc` against the convention, short of 10 on a wrong model of Go's `flag` and a lone `-` proposed against guideline 13. Review: [r001](cli/option-conventions/review/r001.md) |
