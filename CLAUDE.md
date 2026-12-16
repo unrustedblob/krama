@@ -1,6 +1,6 @@
 # CLAUDE.md — Krama
 
-**Version:** 1.6 · **Date:** 2026-12-04
+**Version:** 1.7 · **Date:** 2026-12-16
 **Scope:** how Claude participates in this repository. Behaviour only.
 
 This file governs interaction. It does not define Krama and it does not define the coding standards.
@@ -301,6 +301,7 @@ carries nothing between them.
 - **Review.** C strictly, against STYLE.md like any other C in this repository, with the §14
   checklist and the §12 flags. Other languages for correct constructs and misuse of idiom, not
   implementation quality. Every finding is tagged *concept* or *language*.
+  A packet review is recorded as `review/rNNN.md` in the packet folder (D-077).
 
 ### 8.5 The gate, and the exit
 
@@ -311,6 +312,9 @@ the code reviews at fluency 7 or above. Until then, iterate: review, fix, review
 The check set asks different questions from the guide set, each tagged with the anchor level it
 probes. The score is the highest level answered solidly **with every level beneath it also solid**,
 and the reasoning is shown per question.
+
+When issued, the check set is added to the packet `README.md` under `## Check set`. The answers go
+in `check-set.md` in the packet folder, by question number (D-076).
 
 At 7 or above, with the programmer's written summary, Claude states the new score and the
 programmer confirms the release. Below 7, the packet stays open.

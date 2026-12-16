@@ -21,11 +21,11 @@ Rows change status in place. A `declined` row is never removed (§8.3).
 sub-folders it needs.
 
 - `README.md` — the packet: brief, guide set, reading, activity, summary specification, and the
-  check set once it is issued (DR-OWED-29-02).
+  check set once it is issued (D-076).
 - `lab-log.md` — predictions, results, and answers to the guide set and the log questions.
 - `summary.md` — the written summary. It stays after the packet clears (D-070).
-- `check-set.md` — the answers to the check set, by question number (DR-OWED-29-02).
-- `review/rNNN.md` — one file for each review pass (DR-OWED-29-03).
+- `check-set.md` — the answers to the check set, by question number (D-076).
+- `review/rNNN.md` — one file for each review pass (D-077).
 
 | Topic | Packet | Scope | Language | Status | Score | Dates | Notes |
 |---|---|---|---|---|---|---|---|
