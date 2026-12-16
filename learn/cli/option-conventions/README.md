@@ -88,7 +88,7 @@ Read in this order. Each is free and was checked reachable on 2026-12-08.
   `lab-log.md`, then run it and write what happened. A wrong prediction is the most useful line in
   the log.
 - **Work in a throwaway directory outside the repository**, for example `~/opt-lab`. Only
-  `lab-log.md` and `summary.md` live in `learn/cli/option-conventions/`.
+  `lab-log.md`, `summary.md` and `check-set.md` live in `learn/cli/option-conventions/`.
 - Record at the top of the log: `bash --version`, `ls --version`, `gcc --version`,
   `python3 --version`, `git --version` and `getopt --version` (util-linux's `getopt(1)`, which
   wraps the same parser as `getopt_long(3)` and is how this lab exercises it without writing code).
