@@ -25,12 +25,13 @@ either binary.
 2. Spec §9: the flag beside the source path.
 3. Merge with `--no-ff`; delete the remote branch.
 
-**Paused packet:** `git/remote-tracking` (score 5) — the lab in `learn/git/remote-tracking/README.md`,
-accepted 2026-10-21 and put on hold 2026-10-23. Nothing waits on it now that D-041 answered Rule 4's
-scope; it conflicts with `portability/portability-layers` (open) under the one-active-packet limit
-(CLAUDE.md §8.7). `git/reachability` (queued, rescored 3 → 5 on 2026-11-30 by the `pre-push` work)
-sits underneath it, as do the newly queued `name-mangling` and `c23-constexpr`. The rest of the
-track is in `learn/README.md`.
+**Paused packets:** `git/remote-tracking` (score 5) — the lab in
+`learn/git/remote-tracking/README.md`, accepted 2026-10-21 and put on hold 2026-10-23. Nothing waits
+on it now that D-041 answered Rule 4's scope. `portability/portability-layers` (score 4), paused
+2026-12-11 so `cli/option-conventions` could run (CLAUDE.md §8.7). No packet is open.
+`git/reachability` (queued, rescored 3 → 5 on 2026-11-30 by the `pre-push` work) sits under
+`remote-tracking`, as do the queued `name-mangling` and `c23-constexpr`. The rest of the track is
+in `learn/README.md`.
 
 Then, after `m1/dump-exit-codes`:
 
@@ -60,6 +61,7 @@ Then, after `m1/dump-exit-codes`:
 | `tools/hooks/commit-msg` — `Revert "…"` | Rejected: COMMITS.md states no rule for reverts | Decide the subject form, and whether git's own is kept, when the first revert is needed |
 | `tools/hooks/commit-msg` — type and scope lists | Hard-coded copies of COMMITS.md's *Types* and *Scopes*, kept in step by hand | Scopes trimmed (D-074). Move to a TOML file read with `tomllib` on its own branch, after the harness driver is complete; until then the copy is small enough to keep by hand, and a missed update shows as a refused commit (`krama-notes-23` §5) |
 | `tools/hooks/commit-msg` — cleanup it cannot see | Mirrors git's default cleanup only: an explicit `--cleanup`, `commit.cleanup`, `core.commentChar` / `commentString` (including `auto`), and an exported `GIT_EDITOR=:` can make git keep or strip lines the hook judged otherwise | Handle each when it is first used |
+| `learn/` packets — support documents | No process. A packet's owed decision entries, `PROJECT.md` state and ledger labels landed on `m1/dump-exit-codes`, after a one-off merge of `main` with `--no-verify`: the `commit-msg` hook has no label for merging `main` into a stage branch | Settle a process, with COMMITS.md and the hook, when the next packet needs it |
 
 ---
 
