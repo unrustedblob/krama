@@ -102,6 +102,7 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-075 | `--dump-exit-codes` prints the exit-code table; the cross-check lands before `--lex` | Decided | 29 |
 | D-076 | A check set's questions live in the packet README; its answers in `check-set.md` | Decided | 29 |
 | D-077 | A packet review lives in the packet folder, as `review/rNNN.md` | Decided | 29 |
+| D-078 | kramac's command line follows POSIX §12.2, with long options only and `--` reserved | Decided | 29 |
 
 **Status values:** `Decided` · `Deferred` · `Superseded by D-###` · `Clobbered by D-###` · `Reopened`
 
