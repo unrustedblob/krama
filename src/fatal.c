@@ -8,7 +8,7 @@
 
 #include "exit_codes.h"
 
-[[noreturn]] void fatal(enum FatalPath action, const char *msg, ...)
+[[noreturn]] void fatal(enum FatalPath action, enum KRMExitStatus ecode, const char *msg, ...)
 {
         va_list args;
         va_start(args, msg);
@@ -19,5 +19,5 @@
         if (action == FATAL_PATH_ABORT) {
                 abort();
         }
-        exit(KRM_EXIT_ERR_INTERNAL);
+        exit(ecode);
 }

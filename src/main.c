@@ -9,33 +9,46 @@
 #include <sys/stat.h>
 
 #include "exit_codes.h"
+#include "fatal.h"
+
+static const char *usage_msg = "Usage:\n"
+                               "kramac file\n"
+                               "kramac --dump-exit-codes";
 
 int main(int argc, char *argv[])
 {
-        int exit_status = KRM_EXIT_ERR_UNKNOWN;
+        int exit_status = ERR(UNKNOWN);
 
-        if (argc != 2) {
-                fprintf(stderr, "Usage error: %s\n",
-                        (argc < 2) ? "No file provided" : "Too many arguments");
-                return KRM_EXIT_ERR_USAGE;
+        FATAL((argc != 2), FATAL_PATH_EXIT, ERR(USAGE), "%s\n%s\n",
+              ((argc < 2) ? "No file provided" : "Too many arguments"), usage_msg);
+
+        if (!strcmp(argv[1], "--dump-exit-codes")) {
+                exit_codes_dump();
         }
+
+        FATAL((!strcmp(argv[1], "--") || !strcmp(argv[1], "-")), FATAL_PATH_EXIT, ERR(USAGE),
+              "%s is resserved; not recognized as an option or a file\n%s\n", argv[1], usage_msg);
+
+        FATAL((argv[1][0] == '-'), FATAL_PATH_EXIT, ERR(USAGE),
+              "Invalid option. If it's a file use './'%s\n%s\n", argv[1], argv[1], usage_msg);
+
         const char *path = argv[1];
 
         FILE *fp = fopen(path, "rb");
         if (!fp) {
                 fprintf(stderr, "Unable to open file!\n%s\n", strerror(errno));
-                return KRM_EXIT_ERR_INPUT;
+                return ERR(INPUT);
         }
 
         struct stat stat_buf;
         if (fstat(fileno(fp), &stat_buf)) {
                 fprintf(stderr, "Unable to stat file: %s\n", strerror(errno));
-                exit_status = KRM_EXIT_ERR_ENV;
+                exit_status = ERR(ENV);
                 goto cleanup_file;
         }
         if (!S_ISREG(stat_buf.st_mode)) {
                 fprintf(stderr, "Not a regular file: %s\n", path);
-                exit_status = KRM_EXIT_ERR_INPUT;
+                exit_status = ERR(INPUT);
                 goto cleanup_file;
         }
 
@@ -47,7 +60,7 @@ int main(int argc, char *argv[])
         char *buf = malloc(file_sz + 1);
         if (!buf) {
                 fprintf(stderr, "Allocation failed. Unable to alloc %zu bytes.", file_sz);
-                exit_status = KRM_EXIT_ERR_OOM;
+                exit_status = ERR(OOM);
                 goto cleanup_file;
         }
         buf[file_sz] = '\0';
@@ -56,16 +69,16 @@ int main(int argc, char *argv[])
         if (read_sz < file_sz) {
                 if (ferror(fp)) {
                         fprintf(stderr, "Error occured while reading file!\n%s\n", strerror(errno));
-                        exit_status = KRM_EXIT_ERR_ENV;
+                        exit_status = ERR(ENV);
                 } else if (feof(fp)) {
                         fprintf(stderr, "Unexpected EOF encountered!\nExpected %zu bytes got %zu\n",
                                 file_sz, read_sz);
-                        exit_status = KRM_EXIT_ERR_ENV;
+                        exit_status = ERR(ENV);
                 }
                 goto cleanup_alloc;
         }
         printf("%s\n", buf);
-        exit_status = KRM_EXIT_SUCCESS;
+        exit_status = SUCCESS;
 
 cleanup_alloc:
         free(buf);

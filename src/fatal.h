@@ -5,15 +5,17 @@
 
 #include <stdio.h>
 
+#include "exit_codes.h"
+
 // Possible paths for the `fatal` function to take on encountering an error
 enum FatalPath {
         FATAL_PATH_EXIT,
         FATAL_PATH_ABORT,
 };
 
-// Prints a message and exits the program based on `action`. Best called indirectly
-// using the `FATAL` macro
-[[noreturn]] void fatal(enum FatalPath action, const char *msg, ...);
+// Prints a message and exits the program based on `action` with status `ecode`.
+// Best called indirectly using the `FATAL` macro
+[[noreturn]] void fatal(enum FatalPath action, enum KRMExitStatus ecode, const char *msg, ...);
 
 // Wrap the call to `fatal`; call-site capture + stringification; `fatal_path`
 // read twice
