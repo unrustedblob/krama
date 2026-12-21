@@ -1,9 +1,8 @@
 # Krama — `m1/dump-exit-codes`: the flag, the command-line convention, an X-macro list
 
-**Date:** 2026-12-07 → 2026-12-17
-**Status:** Discussion record. **Not normative.** Follows `krama-notes-28`. Source note for D-075,
-D-076, D-077 and D-078, and for DR-OWED-29-04 (owed). Also serves as the handover to the next chat:
-§11 says where to start. To be updated when the implementation reaches item 91.
+**Date:** 2026-12-07 → 2026-12-21
+**Status:** Discussion record. **Not normative.** Follows `krama-notes-28`. Source note for D-075
+to D-081. §11 was the handover to the implementation chat; §12 records how the branch closed.
 
 > Where this and the spec or `docs/decisions/` disagree, those win.
 
@@ -19,7 +18,8 @@ D-076, D-077 and D-078, and for DR-OWED-29-04 (owed). Also serves as the handove
 - **§7** — the slot-1 guarantee, and the move to an X-macro list (DR-OWED-29-04).
 - **§8** — open items, numbered on from `krama-notes-28` §7.
 - **§9** — owed decisions. **§10** — assessment and log candidates. **§11** — where the next chat
-  starts.
+  started.
+- **§12** — the branch's close: item 91, the code review's style items, D-079 to D-081.
 
 ---
 
@@ -121,7 +121,7 @@ compile time, and the dump becomes the reader:
 - Names unique — the compiler's redeclaration error.
 - Values unique — a `switch` with one `case` per entry; equal `case` values are a constraint
   violation.
-- Ascending order — **open** (item 91).
+- Ascending order — **open** (item 91). Settled in §12: dropped from the contract.
 
 **Shape.** The `switch` lives in a function returning an enumerator's name, taking
 `enum KRMExitStatus` (STYLE.md §7.1); it is called by the dump, so it is compiled and used, and
@@ -156,10 +156,9 @@ entry after `UNKNOWN`.
 Numbers continue from `krama-notes-28` §7.
 
 67. Install clang-19, when the harness's compile step is built.
-81. `fatal`'s commit scope — `m1/fatal-cleanup`.
+81. ~~`fatal`'s commit scope~~ **Settled** — lapsed: `fatal` is removed (D-080).
 82. `KRMExitStatus`'s tag spelling — `m1/fatal-cleanup`.
-83. `fatal` has no caller, and its exit path always exits `KRM_EXIT_ERR_INTERNAL` —
-    `m1/fatal-cleanup`.
+83. ~~`fatal` has no caller~~ **Settled** — lapsed: `fatal` is removed (D-080).
 84. ~~`.helix/`~~ **Settled** — local exclude.
 85. ~~One clang-format binary~~ **Settled** — Helix done; the Makefile names `clang-format-19` in
     part B.
@@ -168,15 +167,18 @@ Numbers continue from `krama-notes-28` §7.
 88. ~~The cross-check in both directions~~ **Settled** — no cross-check; the harness reads the dump.
 89. ~~Duplicate designators; the array's size~~ **Settled** — no array; the `switch` is the table.
 90. ~~An unknown option, a lone `-`, the parser and D-038~~ **Settled** — D-078; parser handwritten.
-91. Ascending order of the list. Can a compile-time check see an entry out of order? If not: the
-    dump's contract becomes "in list order", or the harness checks the order. Deferred until the
-    implementation reaches it.
-92. DR-OWED-29-04, after item 91 (§7).
-93. STYLE.md §8.4 fifth job, and PROJECT.md (**Current**, the header-parser row), with
-    DR-OWED-29-04.
+91. ~~Ascending order of the list~~ **Settled** — a check can see it, but nothing reads the order;
+    dropped from the contract (§12, D-079).
+92. ~~DR-OWED-29-04~~ **Settled** — D-079.
+93. ~~STYLE.md §8.4 fifth job, and PROJECT.md~~ **Settled** — STYLE.md 1.13; PROJECT.md at the
+    close-out.
 94. A process for a `learn/` packet's support documents — deferred; *Deliberately incomplete* row.
 95. Outside this repository: the `ground-up` skill describes a ledger with one entry per packet; the
     repository's ledger is one table. Align the skill or note the difference.
+96. A standing compile-fail test for the compile-time checks — deferred; *Deliberately incomplete*
+    row (D-079).
+97. Outside this repository: the `technique-index` skill lacks `close-stdout` / gnulib `closeout`,
+    `err(3)` / `errx(3)` and compile-fail tests.
 
 ---
 
@@ -188,7 +190,9 @@ Numbers continue from `krama-notes-28` §7.
 | DR-OWED-29-02 → **D-076** | Check-set questions in the README, answers beside it   |
 | DR-OWED-29-03 → **D-077** | Packet reviews in the packet folder                    |
 | DR-OWED-29-01 → **D-078** | The command-line convention                            |
-| DR-OWED-29-04            | One X-macro list; the harness reads only the dump      |
+| DR-OWED-29-04 → **D-079** | The harness reads only the dump; compile-time checks   |
+| DR-OWED-29-05 → **D-080** | `fatal` removed; failures written in place             |
+| DR-OWED-29-06 → **D-081** | Header macros carry `KRAMA_`                           |
 
 ---
 
@@ -228,3 +232,43 @@ No `/ground-up` requests stand.
   (items 92–93), and update this note.
 - **With the build:** spec §9 as kramac's OPTIONS text (D-078).
 - **Close-out:** PROJECT.md **Current** and one log entry, from §10.
+
+---
+
+## 12. The branch's close — 2026-12-21
+
+**Before the session.** r002 reviewed `b9329ef`. Three commits followed: the 2.1 fix with the r002
+text findings, `cull: remove fatal`, and `PRIu32` in the fallback. #27 was closed; #28 stays open
+until the merge, because `Closes:` acts only on the default branch. 2.2 is won't fix: the file dump
+is a stub (`krama-notes-13` §9.3), and filing it was a reviewer error.
+
+**Item 91.** An X-macro call cannot see its neighbour, but the expanded token stream can: each entry
+emits `< NAME && NAME <`, closed by `-1` and `UNKNOWN + 1`. The chain worked. It was dropped because
+no consumer reads the order: the harness builds a map. D-079 restates the dump without an order.
+
+- **Kept:** `SUCCESS == 0`, `USAGE == 2`, no value 1, each value at most `UNKNOWN` (kept for its
+  message, which names the entry), and the `switch` in `exit_codes_to_str_`, which reports
+  duplicate values by name, both entries of each pair.
+- **The planted faults** were run once. A standing test is item 96.
+- **The comment** at the `<=` check says that `UNKNOWN` is the largest value, and that the `switch`
+  supplies the other half of that proof.
+
+**Review style items.** 5.3: §8.4 gains a job for the X-macro list and its token pasting. 5.4:
+`str`, `err` and `impl` join §2.4, in any case; `tostr` becomes `to_str`; the `E` prefix becomes
+`ERR_`, because C prior art (Kernighan and Pike's `eprintf`, suckless's `ecalloc`) reads `e` as
+"dies on failure".
+
+**Decisions.** D-079 (the harness reads only the dump; supersedes D-039 and D-075), D-080 (`fatal`
+removed), D-081 (header macros carry `KRAMA_`, except `X`). STYLE.md 1.13; spec 2.2.
+
+**Assessment (CLAUDE.md §8.1).**
+
+- **Variadic argument consumption — 7.** Explained the undefined case with too few arguments and
+  why it cannot be detected, then applied it to the design of a guard function.
+- **stdio buffering and output errors — 6, provisional.** Found the write at `exit` with `strace`,
+  then `fflush`, its return value, `errno` and the sticky `ferror`. 7 needs the concept applied in a
+  second shape: the single output check when `lex` arrives.
+- **Enumerator values as constant expressions — stays 7.** Found unprompted that an `XERR` between
+  `SUCCESS` and `USAGE` takes the value 1 by implicit numbering, the case §10 recorded as missed.
+
+No `/ground-up` requests stand.
