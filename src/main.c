@@ -16,12 +16,12 @@ static const char *usage_msg = "Usage:\n"
 
 int main(int argc, char *argv[])
 {
-        int exit_status = ERR(UNKNOWN);
+        int exit_status = KRAMA_ERR(UNKNOWN);
 
         if (argc != 2) {
                 fprintf(stderr, "%s\n%s\n",
                         ((argc < 2) ? "No file provided" : "Too many arguments"), usage_msg);
-                exit(ERR(USAGE));
+                exit(KRAMA_ERR(USAGE));
         }
         if (!strcmp(argv[1], "--dump-exit-codes")) {
                 exit_codes_dump();
@@ -29,12 +29,12 @@ int main(int argc, char *argv[])
         if (!strcmp(argv[1], "--") || !strcmp(argv[1], "-")) {
                 fprintf(stderr, "%s is reserved; not recognized as an option or a file\n%s\n",
                         argv[1], usage_msg);
-                exit(ERR(USAGE));
+                exit(KRAMA_ERR(USAGE));
         }
         if (argv[1][0] == '-') {
                 fprintf(stderr, "Invalid option: %s\nIf it's a file use './%s'\n%s\n", argv[1],
                         argv[1], usage_msg);
-                exit(ERR(USAGE));
+                exit(KRAMA_ERR(USAGE));
         }
 
         const char *path = argv[1];
@@ -42,18 +42,18 @@ int main(int argc, char *argv[])
         FILE *fp = fopen(path, "rb");
         if (!fp) {
                 fprintf(stderr, "Unable to open file!\n%s\n", strerror(errno));
-                return ERR(INPUT);
+                return KRAMA_ERR(INPUT);
         }
 
         struct stat stat_buf;
         if (fstat(fileno(fp), &stat_buf)) {
                 fprintf(stderr, "Unable to stat file: %s\n", strerror(errno));
-                exit_status = ERR(ENV);
+                exit_status = KRAMA_ERR(ENV);
                 goto cleanup_file;
         }
         if (!S_ISREG(stat_buf.st_mode)) {
                 fprintf(stderr, "Not a regular file: %s\n", path);
-                exit_status = ERR(INPUT);
+                exit_status = KRAMA_ERR(INPUT);
                 goto cleanup_file;
         }
 
@@ -65,7 +65,7 @@ int main(int argc, char *argv[])
         char *buf = malloc(file_sz + 1);
         if (!buf) {
                 fprintf(stderr, "Allocation failed. Unable to alloc %zu bytes\n", file_sz);
-                exit_status = ERR(OOM);
+                exit_status = KRAMA_ERR(OOM);
                 goto cleanup_file;
         }
         buf[file_sz] = '\0';
@@ -75,16 +75,16 @@ int main(int argc, char *argv[])
                 if (ferror(fp)) {
                         fprintf(stderr, "Error occurred while reading file!\n%s\n",
                                 strerror(errno));
-                        exit_status = ERR(ENV);
+                        exit_status = KRAMA_ERR(ENV);
                 } else if (feof(fp)) {
                         fprintf(stderr, "Unexpected EOF encountered!\nExpected %zu bytes got %zu\n",
                                 file_sz, read_sz);
-                        exit_status = ERR(ENV);
+                        exit_status = KRAMA_ERR(ENV);
                 }
                 goto cleanup_alloc;
         }
         printf("%s\n", buf);
-        exit_status = SUCCESS;
+        exit_status = KRAMA_SUCCESS;
 
 cleanup_alloc:
         free(buf);

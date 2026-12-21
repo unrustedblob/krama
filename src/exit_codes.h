@@ -7,36 +7,36 @@
 #ifndef KRAMA_EXIT_CODES_H
 #define KRAMA_EXIT_CODES_H
 
-#define CONCAT_IMPL(A, B) A##B
-#define CONCAT(A, B) CONCAT_IMPL(A, B)
+#define KRAMA_CONCAT_IMPL(A, B) A##B
+#define KRAMA_CONCAT(A, B) KRAMA_CONCAT_IMPL(A, B)
 
-#define STR_IMPL(E) #E
-#define STR(E) STR_IMPL(E)
+#define KRAMA_STR_IMPL(E) #E
+#define KRAMA_STR(E) KRAMA_STR_IMPL(E)
 
 // The prefix to every exit code
-#define PREFIX KRM_EXIT_
+#define KRAMA_PREFIX KRM_EXIT_
 
 // Prefix for the error exit codes
-#define EPREFIX CONCAT(PREFIX, ERR_)
+#define KRAMA_EPREFIX KRAMA_CONCAT(KRAMA_PREFIX, ERR_)
 
 // Generate the success enum, it has the distinct pattern while (so far)
 // the remaining exit codes are of the `ERR` variety
-#define SUCCESS CONCAT(PREFIX, SUCCESS)
+#define KRAMA_SUCCESS KRAMA_CONCAT(KRAMA_PREFIX, SUCCESS)
 
 // Generate the error enum
-#define ERR(E) CONCAT(EPREFIX, E)
+#define KRAMA_ERR(E) KRAMA_CONCAT(KRAMA_EPREFIX, E)
 
 // Stringify the enum name
-#define ESTR(E) STR(ERR(E))
+#define KRAMA_ESTR(E) KRAMA_STR(KRAMA_ERR(E))
 
 // Produce X macros for explicitly assigned exit codes
-#define XSUCCESS X(SUCCESS, STR(SUCCESS), 0)
-#define XUSAGE X(ERR(USAGE), ESTR(USAGE), 2)
+#define KRAMA_XSUCCESS X(KRAMA_SUCCESS, KRAMA_STR(KRAMA_SUCCESS), 0)
+#define KRAMA_XUSAGE X(KRAMA_ERR(USAGE), KRAMA_ESTR(USAGE), 2)
 
 // Produce X macros for exit codes with derived values Example:
 //     XERR(NOOP) => X($PREFIX$ERR_NOOP, "$PREFIX$ERR_NOOP")
 // Read `$PREFIX$` as whatever PREFIX expands to
-#define XERR(E) X(ERR(E), ESTR(E))
+#define KRAMA_XERR(E) X(KRAMA_ERR(E), KRAMA_ESTR(E))
 
 // Generates the X macros for the exit codes. The exit codes are:
 //     SUCCESS: exited successfully or on expected path
@@ -48,22 +48,22 @@
 //               switch
 //     UNKNOWN: Sentinel, using this is a good indicator a new class of exit code
 //              is needed
-#define EXIT_CODES                                     \
-        XSUCCESS                                       \
-        XUSAGE                                         \
-        XERR(INPUT)                                    \
-        XERR(OOM)                                      \
-        XERR(ENV)                                      \
-        XERR(INTERNAL)                                 \
+#define KRAMA_EXIT_CODES                               \
+        KRAMA_XSUCCESS                                 \
+        KRAMA_XUSAGE                                   \
+        KRAMA_XERR(INPUT)                              \
+        KRAMA_XERR(OOM)                                \
+        KRAMA_XERR(ENV)                                \
+        KRAMA_XERR(INTERNAL)                           \
         /* ------------------------------------------  \
            Add any new exit codes before this comment  \
            UNKNOWN should be the last enum in the list \
          */                                            \
-        XERR(UNKNOWN)
+        KRAMA_XERR(UNKNOWN)
 
 enum KRMExitStatus {
 #define X(CODES, LABEL, ...) CODES __VA_OPT__(=) __VA_ARGS__,
-        EXIT_CODES
+        KRAMA_EXIT_CODES
 #undef X
 };
 
