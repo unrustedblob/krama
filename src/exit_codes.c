@@ -3,6 +3,7 @@
 #include "exit_codes.h"
 
 #include <errno.h>
+#include <inttypes.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -76,7 +77,7 @@ static const char *exit_codes_tostr_(enum KRMExitStatus exit_code)
 
         // Should be unreachable, any exit codes after UNKNOWN are checked at
         // compile time
-        fprintf(stderr, "%s::%s::%d : Unknown/unhandled exit code: %u\n", __FILE__, __func__,
-                __LINE__, (uint32_t)exit_code);
+        fprintf(stderr, "%s::%s::%d : Unknown/unhandled exit code: %" PRIu32 "\n", __FILE__,
+                __func__, __LINE__, (uint32_t)exit_code);
         abort();
 }
