@@ -10,10 +10,9 @@
 **Milestone:** 1 — descoped (D-048). Spec v2 is the reference: one `fn main() i32:` stub with `let`
 bindings and a `return`, emitting C99-intersection C (D-065). Spec v1 is frozen and `[obsolete]`.
 
-**Working on:** `m1/dump-exit-codes`, cut from `main` at `869d441`, ready to merge. kramac has
-`--dump-exit-codes`; the harness will read its exit-code map from it alone, and kramac's build
-checks the exit-code set at compile time (D-079). `fatal` is gone (D-080), and header macros carry
-`KRAMA_` (D-081).
+**Working on:** `m1/harness`, cut from `main` at `7388e28`. It finishes the harness that
+`m1/cli-args` started. r001's closing note for `m1/dump-exit-codes` and the ledger's owed labels
+landed first.
 
 **Blocked on:** -
 
@@ -22,10 +21,17 @@ kramac-san built from clean under STYLE.md §12's flags. The gate does not yet r
 either binary.
 
 **Next up:**
-1. Merge `m1/dump-exit-codes` with `--no-ff`; confirm #21 and #28 show closed (their `Closes:`
-   trailers are on branch commits); delete the remote branch.
-2. r001's closing note (`docs/review/README.md` *Closing a review*), on the next stage branch.
-3. The harness remainder (below).
+1. The exit-code map read from `kramac --dump-exit-codes`; `parse_c_int`, the header parser and
+   the self-check removed (D-079).
+2. The runner (`krama-notes-20` Appendix A.3).
+3. `tests/stage/args/` with its cases written in the new syntax, plus the flag's two cases.
+4. Makefile part B: the harness in `check`, naming clang-format-19. Install clang-19 first
+   (`krama-notes-29` item 67); the compile check needs it alongside GCC 14 (D-066, D-067), and the
+   comparison needs clang-format-19 (D-071).
+
+Each check gets a planted fault and is watched going red before its green is trusted (Friction
+2026-09-18, 2026-12-04). A single output check at one point every successful path passes through
+waits for `lex` (gnulib `closeout`).
 
 **Paused packets:** `git/remote-tracking` (score 5) — the lab in
 `learn/git/remote-tracking/README.md`, accepted 2026-10-21 and put on hold 2026-10-23. Nothing waits
@@ -35,18 +41,10 @@ on it now that D-041 answered Rule 4's scope. `portability/portability-layers` (
 `remote-tracking`, as do the queued `name-mangling` and `c23-constexpr`. The rest of the track is
 in `learn/README.md`.
 
-Then, after `m1/dump-exit-codes`:
+Then, after `m1/harness`:
 
-- **The harness remainder** — `tests/stage/args/` with its cases written in the new syntax, plus
-  the flag's two cases; the runner (`krama-notes-20` Appendix A.3); the exit-code map read from
-  `kramac --dump-exit-codes`, with `parse_c_int`, the header parser and the self-check removed
-  (D-079); and Makefile part B wiring the harness into `check`, naming clang-format-19. Each check
-  gets a planted fault and is watched going red before its green is trusted (Friction 2026-09-18,
-  2026-12-04). The compile check needs clang-19 alongside GCC 14 (D-066, D-067); the comparison
-  needs clang-format-19 (D-071). A single output check at one point every successful path passes
-  through, when `lex` arrives (gnulib `closeout`).
 - **What is left of `m1/fatal-cleanup`** — `KRMExitStatus`'s tag spelling (`krama-notes-29`
-  item 82). The rest landed on `m1/dump-exit-codes` (D-080, D-081).
+  item 82).
 
 **Deliberately incomplete** —
 
