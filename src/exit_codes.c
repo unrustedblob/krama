@@ -10,7 +10,7 @@
 #include <string.h>
 
 // Returns the stringified enum name
-static const char *exit_codes_tostr_(enum KRMExitStatus exit_code);
+static const char *exit_codes_to_str_(enum KRMExitStatus exit_code);
 
 // Dump exit codes to stdout
 [[noreturn]] void exit_codes_dump(void)
@@ -22,7 +22,7 @@ static const char *exit_codes_tostr_(enum KRMExitStatus exit_code);
 
 #define X(_1, _2, VAL)                            \
         static_assert(KRAMA_ERR(USAGE) == 2, /**/ \
-                      KRAMA_ESTR(USAGE) "=" KRAMA_STR(VAL) "; should be 2");
+                      KRAMA_ERR_STR(USAGE) "=" KRAMA_STR(VAL) "; should be 2");
         KRAMA_XUSAGE
 #undef X
 
@@ -37,7 +37,7 @@ static const char *exit_codes_tostr_(enum KRMExitStatus exit_code);
         // UNKNOWN must be the enumerator with the largest value. The switch in
         // `exit_codes_tostr_` ensures no other enumerator has the same value
 #define X(CODES, LABEL, ...) \
-        static_assert(CODES <= KRAMA_ERR(UNKNOWN), "Found " LABEL " after " KRAMA_ESTR(UNKNOWN));
+        static_assert(CODES <= KRAMA_ERR(UNKNOWN), "Found " LABEL " after " KRAMA_ERR_STR(UNKNOWN));
         KRAMA_EXIT_CODES
 #undef X
 
@@ -49,7 +49,7 @@ static const char *exit_codes_tostr_(enum KRMExitStatus exit_code);
         // Label could have been used directly, the call to `tostr` gives a way
         // to check for duplicates at comppile time and reports the duplicates
         // by name
-#define X(CODES, ...) printf("%d %s\n", CODES, exit_codes_tostr_(CODES));
+#define X(CODES, ...) printf("%d %s\n", CODES, exit_codes_to_str_(CODES));
         KRAMA_EXIT_CODES
 #undef X
 
@@ -66,7 +66,7 @@ static const char *exit_codes_tostr_(enum KRMExitStatus exit_code);
 }
 
 // Returns the stringified enum name
-static const char *exit_codes_tostr_(enum KRMExitStatus exit_code)
+static const char *exit_codes_to_str_(enum KRMExitStatus exit_code)
 {
         switch (exit_code) {
 #define X(CODES, LABEL, ...) \

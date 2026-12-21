@@ -17,26 +17,26 @@
 #define KRAMA_PREFIX KRM_EXIT_
 
 // Prefix for the error exit codes
-#define KRAMA_EPREFIX KRAMA_CONCAT(KRAMA_PREFIX, ERR_)
+#define KRAMA_ERR_PREFIX KRAMA_CONCAT(KRAMA_PREFIX, ERR_)
 
 // Generate the success enum, it has the distinct pattern while (so far)
 // the remaining exit codes are of the `ERR` variety
 #define KRAMA_SUCCESS KRAMA_CONCAT(KRAMA_PREFIX, SUCCESS)
 
 // Generate the error enum
-#define KRAMA_ERR(E) KRAMA_CONCAT(KRAMA_EPREFIX, E)
+#define KRAMA_ERR(E) KRAMA_CONCAT(KRAMA_ERR_PREFIX, E)
 
 // Stringify the enum name
-#define KRAMA_ESTR(E) KRAMA_STR(KRAMA_ERR(E))
+#define KRAMA_ERR_STR(E) KRAMA_STR(KRAMA_ERR(E))
 
 // Produce X macros for explicitly assigned exit codes
 #define KRAMA_XSUCCESS X(KRAMA_SUCCESS, KRAMA_STR(KRAMA_SUCCESS), 0)
-#define KRAMA_XUSAGE X(KRAMA_ERR(USAGE), KRAMA_ESTR(USAGE), 2)
+#define KRAMA_XUSAGE X(KRAMA_ERR(USAGE), KRAMA_ERR_STR(USAGE), 2)
 
 // Produce X macros for exit codes with derived values Example:
 //     XERR(NOOP) => X($PREFIX$ERR_NOOP, "$PREFIX$ERR_NOOP")
 // Read `$PREFIX$` as whatever PREFIX expands to
-#define KRAMA_XERR(E) X(KRAMA_ERR(E), KRAMA_ESTR(E))
+#define KRAMA_XERR(E) X(KRAMA_ERR(E), KRAMA_ERR_STR(E))
 
 // Generates the X macros for the exit codes. The exit codes are:
 //     SUCCESS: exited successfully or on expected path
