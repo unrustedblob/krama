@@ -12,8 +12,8 @@
 #include "fatal.h"
 
 static const char *usage_msg = "Usage:\n"
-                               "kramac file\n"
-                               "kramac --dump-exit-codes";
+                               "    kramac file\n"
+                               "    kramac --dump-exit-codes";
 
 int main(int argc, char *argv[])
 {
@@ -30,7 +30,7 @@ int main(int argc, char *argv[])
               "%s is resserved; not recognized as an option or a file\n%s\n", argv[1], usage_msg);
 
         FATAL((argv[1][0] == '-'), FATAL_PATH_EXIT, ERR(USAGE),
-              "Invalid option. If it's a file use './'%s\n%s\n", argv[1], argv[1], usage_msg);
+              "Invalid option: %s\nIf it's a file use './%s'\n%s\n", argv[1], argv[1], usage_msg);
 
         const char *path = argv[1];
 
