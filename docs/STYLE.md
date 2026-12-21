@@ -1,6 +1,6 @@
 # Krama — C Coding Standards
 
-**Version:** 1.12 · **Date:** 2026-12-04
+**Version:** 1.13 · **Date:** 2026-12-21
 **Status:** Living. A rule enters with the first code that needs it (D-073).
 **Target standard:** C23 (`-std=c23`, pinned)
 
@@ -41,11 +41,11 @@ Run `make fmt` before committing. Never commit a file clang-format would change.
 
 | Kind | Style | Example |
 |---|---|---|
-| Enum tags | `PascalCase` | `enum FatalPath` |
-| Functions | `snake_case` | `fatal` |
+| Enum tags | `PascalCase` | `enum KRMExitStatus` |
+| Functions | `snake_case` | `exit_codes_dump` |
 | Variables and parameters | `snake_case` | `exit_status`, `file_sz`, `msg` |
-| Enum members | `SCREAMING_SNAKE`, prefixed | `FATAL_PATH_EXIT`, `KRM_EXIT_ERR_USAGE` |
-| Macros | `SCREAMING_SNAKE` | `FATAL`, `KRAMA_FATAL_H` |
+| Enum members | `SCREAMING_SNAKE`, prefixed | `KRM_EXIT_SUCCESS`, `KRM_EXIT_ERR_USAGE` |
+| Macros | `SCREAMING_SNAKE`, prefixed in a header (§2.6) | `KRAMA_EXIT_CODES_H` |
 
 ### 2.1 Rules
 
@@ -64,12 +64,12 @@ Run `make fmt` before committing. Never commit a file clang-format would change.
 
 **`Krama` in prose. `krama` in code.** Identifiers, paths and the file extension are lowercase;
 running text uses the capitalized form. A macro takes the uppercase form §2 gives it:
-`KRAMA_FATAL_H`.
+`KRAMA_EXIT_CODES_H`.
 
 ### 2.3 No `typedef` on enums
 
-Write `enum FatalPath`, not a typedef'd `FatalPath`. The keyword at the use site says it is a
-compound type.
+Write `enum KRMExitStatus`, not a typedef'd `KRMExitStatus`. The keyword at the use site says it
+is a compound type.
 
 ### 2.4 Approved abbreviations
 
@@ -95,12 +95,26 @@ scope is short (§2.1) is a variable name, not an abbreviation.
 | `fp` | `FILE *` stream |
 | `msg` | message text |
 | `arg` / `args` | one argument / the arguments as a whole, such as a `va_list` |
+| `err` | error |
+| `impl` | implementation |
+| `str` | string |
+
+The tables list each form in lowercase, and it applies in any case: `str` also covers `STR`.
 
 ### 2.5 Identifiers do not appear in user-facing text
 
 A diagnostic names the thing, not the variable holding it. `"could not open input file"`, never
 `"fp could not be opened"`. Identifiers are an implementation detail, and a rename should not be
 able to change what a user reads.
+
+### 2.6 Macros in headers carry `KRAMA_`
+
+Every macro defined in a header is named `KRAMA_…`, include guards included (§3.3). A header's
+macros reach every file that includes it, and an object-like macro silently rewrites any later
+identifier with its spelling.
+
+One exception: `X`, the expansion macro of an X-macro list, defined and removed with `#undef`
+inside the header. See D-081.
 
 ---
 
@@ -143,8 +157,8 @@ Objects build out of tree into `build/`, so `src/` stays free of artefacts and `
 
 ### 3.2 Module layout
 
-A module is a header, with a `.c` beside it when it has code: `fatal.h` and `fatal.c`;
-`exit_codes.h` alone. A `.c` gets a header only when another translation unit needs something from
+A module is a header, with a `.c` beside it when it has code: `exit_codes.h` and
+`exit_codes.c`. A `.c` gets a header only when another translation unit needs something from
 it — not for symmetry. `main.c` has no header.
 
 **No project-wide umbrella header.** Each file includes exactly what it uses.
@@ -154,10 +168,10 @@ it — not for symmetry. `main.c` has no header.
 Traditional guards, not `#pragma once`.
 
 ```c
-#ifndef KRAMA_FATAL_H
-#define KRAMA_FATAL_H
+#ifndef KRAMA_EXIT_CODES_H
+#define KRAMA_EXIT_CODES_H
 // ...
-#endif // KRAMA_FATAL_H
+#endif // KRAMA_EXIT_CODES_H
 ```
 
 Name is `KRAMA_<MODULE>_H`. No leading underscore. Comment the `#endif` with the macro name.
@@ -170,14 +184,14 @@ header may depend on the includer having included something first.
 ### 3.5 Include order in `.c` files
 
 ```c
-#include "fatal.h"          // this file's own header, first
+#include "exit_codes.h"     // this file's own header, first
 
-#include <stdarg.h>         // C standard and POSIX headers
-#include <stdio.h>
+#include <stdio.h>          // C standard and POSIX headers
 #include <stdlib.h>
-
-#include "exit_codes.h"     // project headers
 ```
+
+Project headers come last, in a group of their own: `main.c` includes `exit_codes.h` after its
+system headers.
 
 Own header first is a self-test for §3.4. Blank line between groups; `clang-format` sorts within
 groups but will not move entries between them.
@@ -228,16 +242,18 @@ declaration is in the wrong place. Fix that instead.
 
 ### 7.1 Enums, not `#define`
 
-Closed sets of related values are enums: `enum FatalPath`, `enum KRMExitStatus`. `#define`
-constants are textual, unscoped, untyped, and invisible in a debugger. This is a rule about naming
-values, not about macros generally — see §8.4.
+Closed sets of related values are enums: `enum KRMExitStatus`. `#define` constants are textual,
+unscoped, untyped, and invisible in a debugger. This is a rule about naming values, not about
+macros generally — see §8.4.
 
 A value of an enum is held in the enum type, never `int`:
 
 ```c
-enum FatalPath action;   // yes
-int action;              // no — discards the type
+static const char *exit_codes_to_str_(enum KRMExitStatus exit_code);   // yes
+static const char *exit_codes_to_str_(int exit_code);                  // no — discards the type
 ```
+
+One exception: the value `main` returns is an `int` (§5.1), even while it holds an enumerator.
 
 ---
 
@@ -259,6 +275,9 @@ Macros are permitted for the work only a macro can do:
 - Capturing the call site. `__FILE__`, `__LINE__` and `__func__` expand where they are written, so a
   helper that reports its *caller's* position cannot be a function.
 - A value the preprocessor or a system header must read: a feature-test macro (§3.5).
+- One list expanded several ways: an X-macro list, which keeps an enum, its names and its
+  compile-time checks in step (D-079). Token pasting (`##`) that builds the names inside such a
+  list belongs to this job.
 
 A macro doing one of these says which, in a comment. A macro that cannot name one should have been a
 function.
@@ -341,13 +360,13 @@ will still be there in a year.
 
 ## 11. Assertions versus environment failures
 
-Two failure paths, both through `fatal` (`fatal.h`). Never substitute one for the other.
+Two failures. Never substitute one for the other. Each is written where it occurs, with no shared
+failure module (D-080).
 
 | | Environment failure | Assertion |
 |---|---|---|
 | Means | Something outside kramac failed — memory, a file, a system call | kramac itself is wrong |
-| Path | `FATAL_PATH_EXIT` | `FATAL_PATH_ABORT` |
-| Response | Message to `stderr`, controlled exit | Message with the failed condition, `abort()` |
+| Response | Message to `stderr`, `exit` with its class | File, function, line and value to `stderr`, `abort()` |
 
 Diagnostics — the input program is wrong — join this table when the lexer brings the sink (D-033).
 
@@ -399,6 +418,7 @@ Quick pass before requesting review.
 - [ ] Every header compiles standalone; own header included first in its `.c`
 - [ ] No identifier ending `_t` or beginning `_`
 - [ ] Every short form in an identifier appears in the §2.4 table
+- [ ] Every macro defined in a header is prefixed `KRAMA_`, except `X`
 - [ ] Same-kind values in one scope are named contrastively
 - [ ] No identifier names appear in user-facing text
 - [ ] `size_t` for sizes, counts and indices
