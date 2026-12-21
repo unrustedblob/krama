@@ -1,6 +1,6 @@
 # D-075 — `kramac --dump-exit-codes` prints the exit-code table; the cross-check lands before `--lex`
 
-**Status:** Decided · **Session:** 29 · **Spec:** §9 — supersedes one consequence of D-039
+**Status:** Superseded by D-079 · **Session:** 29 · **Spec:** §9 — supersedes one consequence of D-039
 
 **Decided.** kramac takes either one source path or the single flag `--dump-exit-codes`, never both.
 With the flag it writes one line per exit class to stdout: the value, a space, and the enumerator's

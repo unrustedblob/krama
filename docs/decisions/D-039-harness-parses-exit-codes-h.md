@@ -1,6 +1,6 @@
 # D-039 — The harness parses `exit_codes.h` for its exit-code map
 
-**Status:** Decided · **Session:** 18 · **Spec:** n/a (test tooling) — supersedes one consequence of
+**Status:** Superseded by D-079 · **Session:** 18 · **Spec:** n/a (test tooling) — supersedes one consequence of
 D-035
 
 **Decided.** The test driver builds its exit-name → value map by parsing `src/exit_codes.h` on every
