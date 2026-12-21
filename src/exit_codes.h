@@ -48,17 +48,18 @@
 //               switch
 //     UNKNOWN: Sentinel, using this is a good indicator a new class of exit code
 //              is needed
-#define KRAMA_EXIT_CODES                               \
-        KRAMA_XSUCCESS                                 \
-        KRAMA_XUSAGE                                   \
-        KRAMA_XERR(INPUT)                              \
-        KRAMA_XERR(OOM)                                \
-        KRAMA_XERR(ENV)                                \
-        KRAMA_XERR(INTERNAL)                           \
-        /* ------------------------------------------  \
-           Add any new exit codes before this comment  \
-           UNKNOWN should be the last enum in the list \
-         */                                            \
+#define KRAMA_EXIT_CODES                                \
+        KRAMA_XSUCCESS                                  \
+        KRAMA_XUSAGE                                    \
+        KRAMA_XERR(INPUT)                               \
+        KRAMA_XERR(OOM)                                 \
+        KRAMA_XERR(ENV)                                 \
+        KRAMA_XERR(INTERNAL)                            \
+        /* ------------------------------------------   \
+           Add any new exit codes before this comment   \
+           UNKNOWN should be the last enumerator in the \
+           list                                         \
+         */                                             \
         KRAMA_XERR(UNKNOWN)
 
 enum KRMExitStatus {

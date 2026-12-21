@@ -15,8 +15,9 @@ static const char *exit_codes_to_str_(enum KRMExitStatus exit_code);
 // Dump exit codes to stdout
 [[noreturn]] void exit_codes_dump(void)
 {
-#define X(_1, _2, VAL) \
-        static_assert(KRAMA_SUCCESS == 0, KRAMA_STR(SUCCESS) "=" KRAMA_STR(VAL) "; should be 0");
+#define X(_1, _2, VAL)                    \
+        static_assert(KRAMA_SUCCESS == 0, \
+                      KRAMA_STR(KRAMA_SUCCESS) "=" KRAMA_STR(VAL) "; should be 0");
         KRAMA_XSUCCESS
 #undef X
 
@@ -35,7 +36,7 @@ static const char *exit_codes_to_str_(enum KRMExitStatus exit_code);
 #undef X
 
         // UNKNOWN must be the enumerator with the largest value. The switch in
-        // `exit_codes_tostr_` ensures no other enumerator has the same value
+        // `exit_codes_to_str_` ensures no other enumerator has the same value
 #define X(CODES, LABEL, ...) \
         static_assert(CODES <= KRAMA_ERR(UNKNOWN), "Found " LABEL " after " KRAMA_ERR_STR(UNKNOWN));
         KRAMA_EXIT_CODES
@@ -46,7 +47,7 @@ static const char *exit_codes_to_str_(enum KRMExitStatus exit_code);
         // Should the format change, the harness would need to be updated as well
         //
         // NOTE:
-        // Label could have been used directly, the call to `tostr` gives a way
+        // Label could have been used directly, the call to `to_str` gives a way
         // to check for duplicates at comppile time and reports the duplicates
         // by name
 #define X(CODES, ...) printf("%d %s\n", CODES, exit_codes_to_str_(CODES));
@@ -76,8 +77,7 @@ static const char *exit_codes_to_str_(enum KRMExitStatus exit_code)
 #undef X
         }
 
-        // Should be unreachable, any exit codes after UNKNOWN are checked at
-        // compile time
+        // Should be unreachable
         fprintf(stderr, "%s::%s::%d : Unknown/unhandled exit code: %" PRIu32 "\n", __FILE__,
                 __func__, __LINE__, (uint32_t)exit_code);
         abort();
