@@ -1,6 +1,6 @@
 # Krama — Language and Transpiler Specification, v2
 
-**Version:** 2.1 · **Milestone:** 1 · **Status:** Draft · **Date:** 2026-12-20
+**Version:** 2.2 · **Milestone:** 1 · **Status:** Draft · **Date:** 2026-12-21
 **Supersedes:** `krama-spec-v1.md`, which stays in the repository, frozen and `[obsolete]` (D-048).
 
 > This is the reference document. Where it disagrees with the discussion notes, this document wins.
@@ -214,7 +214,7 @@ and the same whitespace. The emitter's own layout is not part of the contract.
 - `kramac` has two valid command lines; any other is a usage error:
   - `kramac <file>` — `<file>` is the path of a source file.
   - `kramac --dump-exit-codes` — writes the exit-code table to standard output and exits `0`. One
-    line per exit class: its value, a space, and its name, in ascending order of value (D-075).
+    line per exit class: its value, a space, and its name (D-079).
 - Options follow the Utility Syntax Guidelines of POSIX.1-2008, Base Definitions §12.2 (D-078),
   with these deviations:
   - **Guideline 3:** options are long only, spelled `--name`. There are no short options.
