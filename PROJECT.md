@@ -10,47 +10,43 @@
 **Milestone:** 1 — descoped (D-048). Spec v2 is the reference: one `fn main() i32:` stub with `let`
 bindings and a `return`, emitting C99-intersection C (D-065). Spec v1 is frozen and `[obsolete]`.
 
-**Working on:** `m1/descope`, cut from `main` at `ac5a69c`. Complete; merging next. Landed:
-- the descope notes (`krama-notes-25` to `-28`, asides 02, 04, 05);
-- the decisions split into `docs/decisions/` (D-046), and D-047 to D-074;
-- the arena cull (D-052, tag `archive/arena-1`);
-- spec v2, and the v1 clobber sweep (D-072); `[stale]` tags on notes 01–08 and 11;
-- STYLE.md 1.12 (D-073) and CLAUDE.md 1.6;
-- COMMITS.md: the `cull` type, scopes cut to `cli` and `test` (D-074), the hook in step;
-- `src/` in line with STYLE.md 1.12.
+**Working on:** `m1/dump-exit-codes`, cut from `main` at `869d441`, ready to merge. kramac has
+`--dump-exit-codes`; the harness will read its exit-code map from it alone, and kramac's build
+checks the exit-code set at compile time (D-079). `fatal` is gone (D-080), and header macros carry
+`KRAMA_` (D-081).
 
 **Blocked on:** -
 
-**Last green:** 2026-12-04, `make fmt && make clean && make check`: the format gate, and kramac and
+**Last green:** 2026-12-21, `make fmt && make clean && make check`: the format gate, and kramac and
 kramac-san built from clean under STYLE.md §12's flags. The gate does not yet run the harness or
 either binary.
 
 **Next up:**
-1. Merge `m1/descope` with `--no-ff`; delete the remote branch.
+1. Merge `m1/dump-exit-codes` with `--no-ff`; confirm #21 and #28 show closed (their `Closes:`
+   trailers are on branch commits); delete the remote branch.
+2. r001's closing note (`docs/review/README.md` *Closing a review*), on the next stage branch.
+3. The harness remainder (below).
 
-Still to confirm:
-- the arena issues (#11 and any others) show *closed as not planned*;
-- from the `ground-up` merge: the D-041 issue shows `closed`, the remote branch is deleted, and
-  r001's #17–#20 are closed.
+**Paused packets:** `git/remote-tracking` (score 5) — the lab in
+`learn/git/remote-tracking/README.md`, accepted 2026-10-21 and put on hold 2026-10-23. Nothing waits
+on it now that D-041 answered Rule 4's scope. `portability/portability-layers` (score 4), paused
+2026-12-11 so `cli/option-conventions` could run (CLAUDE.md §8.7). No packet is open.
+`git/reachability` (queued, rescored 3 → 5 on 2026-11-30 by the `pre-push` work) sits under
+`remote-tracking`, as do the queued `name-mangling` and `c23-constexpr`. The rest of the track is
+in `learn/README.md`.
 
-**Paused packet:** `git/remote-tracking` (score 5) — the lab in `learn/git/remote-tracking/README.md`,
-accepted 2026-10-21 and put on hold 2026-10-23. Nothing waits on it now that D-041 answered Rule 4's
-scope; it conflicts with `portability/portability-layers` (open) under the one-active-packet limit
-(CLAUDE.md §8.7). `git/reachability` (queued, rescored 3 → 5 on 2026-11-30 by the `pre-push` work)
-sits underneath it, as do the newly queued `name-mangling` and `c23-constexpr`. The rest of the
-track is in `learn/README.md`.
+Then, after `m1/dump-exit-codes`:
 
-Then, after `m1/descope`:
-
-- **The harness remainder** — `tests/stage/args/` with its six cases written in the new syntax, the
-  runner (`krama-notes-20` Appendix A.3), and Makefile part B wiring the harness into `check`. The
-  compile check needs clang-19 alongside GCC 14 (D-066, D-067), and the comparison needs
-  clang-format-19 (D-071).
-- **`m1/fatal-cleanup`** — the `KRM_FATAL_*` rename and the macro-prefix convention; `fatal`'s
-  scope, `KRMExitStatus`'s spelling, and `fatal` being uncalled with an exit path that always exits
-  `INTERNAL` (`krama-notes-28` items 81–83).
-- **Editor** — commit or ignore `.helix/`; one clang-format binary for Helix and `make fmt`
-  (items 84–85).
+- **The harness remainder** — `tests/stage/args/` with its cases written in the new syntax, plus
+  the flag's two cases; the runner (`krama-notes-20` Appendix A.3); the exit-code map read from
+  `kramac --dump-exit-codes`, with `parse_c_int`, the header parser and the self-check removed
+  (D-079); and Makefile part B wiring the harness into `check`, naming clang-format-19. Each check
+  gets a planted fault and is watched going red before its green is trusted (Friction 2026-09-18,
+  2026-12-04). The compile check needs clang-19 alongside GCC 14 (D-066, D-067); the comparison
+  needs clang-format-19 (D-071). A single output check at one point every successful path passes
+  through, when `lex` arrives (gnulib `closeout`).
+- **What is left of `m1/fatal-cleanup`** — `KRMExitStatus`'s tag spelling (`krama-notes-29`
+  item 82). The rest landed on `m1/dump-exit-codes` (D-080, D-081).
 
 **Deliberately incomplete** —
 
@@ -60,14 +56,15 @@ Then, after `m1/descope`:
 | `tests/` — output volume | Full per-assertion output on every run | A quiet mode reducing a pass to `N / Total Passed` would make a full gate run read as a short checklist. Cosmetic until the corpus grows |
 | Hooks — `pre-commit` | Absent. `commit-msg` and `pre-push` are built | COMMITS.md *Notes — deferred* carries the intended shape: build and format check only. Waits until the other two are habitual |
 | `src/main.c` — argument contract | **Untested.** The harness validates manifests but has no runner, no fixtures, and is not in `make check`; commit 4's one-commit window stays open | The harness-remainder branch, after the descope. The fixtures need the new syntax |
-| `tests/harness/kramat.py` — header parser | Light: no enum scoping, no rejection of unknown lines inside the enum, no trailing comments. A misspelled enumerator compiles and silently shifts later values | Closed by the `--dump-exit-codes` cross-check, #21 (D-039). `exit_codes.h`'s header comment states the format rules meanwhile |
+| `src/exit_codes.c` — compile-time checks | Each proven once by a planted fault watched failing. No standing test guards against a check being deleted (D-079) | A compile-fail test in the harness, if a deleted check is ever missed |
 | `tests/harness/kramat.py` — repository root | Taken as two levels above the driver file | Revisit whenever the directory structure changes (`krama-notes-19` §5.4) |
 | `tests/harness/kramat.py` — per-case timeout | Absent; a hanging case stalls the run | A hang is loud, not silent. Add one on the first hang (`krama-notes-19` §7) |
-| `tests/harness/kramat.py` — stdout | Unchecked under `expected = "#none"`, and `main` still dumps the file | stdout gets real coverage with `.expected` files; the dump goes with the lexer (`krama-notes-18` §7.4) |
+| `tests/harness/kramat.py` — stdout | Unchecked under `expected = "#none"`, and `main` still dumps the file. The dump's write is unchecked too (r001 2.2, won't fix) | stdout gets real coverage with `.expected` files; the dump goes with the lexer (`krama-notes-18` §7.4) |
 | `tools/hooks/commit-msg` — `fixup!`, `squash!`, `amend!` | Rejected: the structural check does not know the prefixes, though COMMITS.md Rule 3 recommends `--fixup` with `--autosquash`. Use `--no-verify` for the marker commit, or plain `rebase -i` | Accept the three as local-only markers, like `wip`, when the workflow first needs them; `pre-push` refuses them either way |
 | `tools/hooks/commit-msg` — `Revert "…"` | Rejected: COMMITS.md states no rule for reverts | Decide the subject form, and whether git's own is kept, when the first revert is needed |
 | `tools/hooks/commit-msg` — type and scope lists | Hard-coded copies of COMMITS.md's *Types* and *Scopes*, kept in step by hand | Scopes trimmed (D-074). Move to a TOML file read with `tomllib` on its own branch, after the harness driver is complete; until then the copy is small enough to keep by hand, and a missed update shows as a refused commit (`krama-notes-23` §5) |
 | `tools/hooks/commit-msg` — cleanup it cannot see | Mirrors git's default cleanup only: an explicit `--cleanup`, `commit.cleanup`, `core.commentChar` / `commentString` (including `auto`), and an exported `GIT_EDITOR=:` can make git keep or strip lines the hook judged otherwise | Handle each when it is first used |
+| `learn/` packets — support documents | No process. A packet's owed decision entries, `PROJECT.md` state and ledger labels landed on `m1/dump-exit-codes`, after a one-off merge of `main` with `--no-verify`: the `commit-msg` hook has no label for merging `main` into a stage branch | Settle a process, with COMMITS.md and the hook, when the next packet needs it |
 
 ---
 
@@ -973,6 +970,63 @@ paths row leaves *Deliberately incomplete*: the in-process suite it described we
 
 1. Merge `m1/descope` with `--no-ff`; confirm the carried issues; delete the remote branch.
 2. The harness remainder, then `m1/fatal-cleanup`.
+
+---
+
+### 2026-12-07 → 2026-12-21 — `m1/dump-exit-codes`: the flag, the command line, the exit-code list
+
+**Did.**
+
+1. `--dump-exit-codes` from one X-macro list, with compile-time checks for D-035's rules. The
+   harness will read its map from the dump alone; D-079 supersedes D-039 and D-075.
+2. The command-line convention, D-078, through the `cli/option-conventions` packet (opened at 6,
+   cleared at 9), with D-076 and D-077; `portability-layers` paused; `main` merged into the branch
+   with `--no-verify`, a stated exception; CLAUDE.md 1.7.
+3. Reviews r001 and r002: #27 fixed; #28's 2.1 fixed, 2.2 won't fix (a stub).
+4. `fatal` removed (D-080); header macros prefixed `KRAMA_` (D-081); STYLE.md 1.13; spec 2.1, then
+   2.2.
+
+**Worked.**
+
+1. **Planting each fault once.** The duplicate-value fault showed the `switch` naming both
+   entries of each pair, which is why it stayed.
+2. **Asking who reads a promise.** The ascending order had no consumer, so it left the contract
+   with its check.
+3. **`strace` before theory.** It showed the write happening at `exit`, which led to `fflush`, the
+   return value and the sticky `ferror`.
+
+**Didn't.**
+
+1. **A compile-time order chain** (`-1 < … < UNKNOWN + 1`). It works, but nothing reads the order
+   (D-079).
+2. **`EXIT_IF`, an `exit_if` function, and split `FATAL_*_IF` macros** (D-080).
+3. **A guard prefix of its own, a prefix only for public contracts, and `E` for "error"** — prior
+   art reads `e` as "dies on failure" (D-081).
+4. **`#undef` at the end of a `.c` file** — nothing after it can see the macro.
+5. **Closing #28 by hand** — the merge closes it.
+
+**Friction.**
+
+1. **2.2 was filed against a stub.** CLAUDE.md §1 says stubs are not bugs; a reviewer error.
+2. **`printf` succeeded into the buffer**, and the device write failed at `exit`, after every
+   check had passed.
+3. **`Closes:` acts only on the default branch.** #28 stayed open after the push.
+4. **The hook cannot label a merge of `main` into a stage branch;** a packet's support documents
+   had no home; the packet merged without its own log entry.
+5. **From the packet chat:** an `amend!` marker line corrected instead of the message beneath it,
+   a push made without reading `@{upstream}..`, and check-set question 3's ambiguous wording.
+6. **Claude was wrong four times:** a correct answer read as a gap (the second time), STYLE.md's
+   `fatal` references counted as three when there were nine, a comment assumed to be in the
+   header, and the cost of spelling names out undersold: every use changes, not only the list.
+
+**Stubbed.** The header-parser row leaves *Deliberately incomplete*. New row: the compile-time
+checks are proven once, not by a standing test. The stdout row records the unchecked dump write.
+
+**Next.**
+
+1. Merge; confirm #21 and #28 closed; delete the remote branch.
+2. r001's closing note, on the next stage branch.
+3. The harness remainder, then `KRMExitStatus`'s spelling.
 
 ---
 

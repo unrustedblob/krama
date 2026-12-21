@@ -16,7 +16,10 @@ docs/review/<branch>/rNNN.md
 ```
 
 `<branch>` is the branch name verbatim, so its own prefix gives the folder: `m1/cli-args/`,
-`tool/commit-hook/`, `learn/git/reachability/`.
+`tool/commit-hook/`.
+
+A `/ground-up` packet review does not go here. It lives in the packet folder, as
+`learn/<topic>/<packet>/review/rNNN.md` (D-077).
 
 - **One file per pass.** `rNNN` counts passes on a branch and restarts at `r001` on each branch. A
   pass may cover any part of the branch — build work in one, the test driver in the next.

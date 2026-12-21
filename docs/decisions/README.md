@@ -63,7 +63,7 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-036 | Test corpus is one manifest per stage, invocation explicit | Decided | 14 |
 | D-037 | Test driver is Python, standard library only | Decided | 14 |
 | D-038 | Transpiler targets POSIX.1-2008; emitted runtime stays ISO C | Decided | 16 |
-| D-039 | The harness parses `exit_codes.h` for its exit-code map | Decided | 18 |
+| D-039 | The harness parses `exit_codes.h` for its exit-code map | Superseded by D-079 | 18 |
 | D-040 | The test driver's minimum Python is 3.13 | Decided | 21 |
 | D-041 | Stage branches are pushed; pushed history is final; reviews are tracked as issues | Decided | 22 |
 | D-042 | `/ground-up`: a parallel learning track, assessed, outside the transpiler | Decided | A-01 |
@@ -99,6 +99,13 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-072 | Clobbered means removable; superseded means the reasoning carries on | Decided | 28 |
 | D-073 | STYLE.md records only what the code exercises | Decided | 28 |
 | D-074 | Commit scopes name only parts of the tree that exist | Decided | 28 |
+| D-075 | `--dump-exit-codes` prints the exit-code table; the cross-check lands before `--lex` | Superseded by D-079 | 29 |
+| D-076 | A check set's questions live in the packet README; its answers in `check-set.md` | Decided | 29 |
+| D-077 | A packet review lives in the packet folder, as `review/rNNN.md` | Decided | 29 |
+| D-078 | kramac's command line follows POSIX §12.2, with long options only and `--` reserved | Decided | 29 |
+| D-079 | The harness reads its exit-code map only from `kramac --dump-exit-codes` | Decided | 29 |
+| D-080 | `fatal` is removed; failures are written in place | Decided | 29 |
+| D-081 | Every macro in a header carries the prefix `KRAMA_` | Decided | 29 |
 
 **Status values:** `Decided` · `Deferred` · `Superseded by D-###` · `Clobbered by D-###` · `Reopened`
 
