@@ -9,7 +9,6 @@
 #include <sys/stat.h>
 
 #include "exit_codes.h"
-#include "fatal.h"
 
 static const char *usage_msg = "Usage:\n"
                                "    kramac file\n"
@@ -19,18 +18,24 @@ int main(int argc, char *argv[])
 {
         int exit_status = ERR(UNKNOWN);
 
-        FATAL((argc != 2), FATAL_PATH_EXIT, ERR(USAGE), "%s\n%s\n",
-              ((argc < 2) ? "No file provided" : "Too many arguments"), usage_msg);
-
+        if (argc != 2) {
+                fprintf(stderr, "%s\n%s\n",
+                        ((argc < 2) ? "No file provided" : "Too many arguments"), usage_msg);
+                exit(ERR(USAGE));
+        }
         if (!strcmp(argv[1], "--dump-exit-codes")) {
                 exit_codes_dump();
         }
-
-        FATAL((!strcmp(argv[1], "--") || !strcmp(argv[1], "-")), FATAL_PATH_EXIT, ERR(USAGE),
-              "%s is resserved; not recognized as an option or a file\n%s\n", argv[1], usage_msg);
-
-        FATAL((argv[1][0] == '-'), FATAL_PATH_EXIT, ERR(USAGE),
-              "Invalid option: %s\nIf it's a file use './%s'\n%s\n", argv[1], argv[1], usage_msg);
+        if (!strcmp(argv[1], "--") || !strcmp(argv[1], "-")) {
+                fprintf(stderr, "%s is reserved; not recognized as an option or a file\n%s\n",
+                        argv[1], usage_msg);
+                exit(ERR(USAGE));
+        }
+        if (argv[1][0] == '-') {
+                fprintf(stderr, "Invalid option: %s\nIf it's a file use './%s'\n%s\n", argv[1],
+                        argv[1], usage_msg);
+                exit(ERR(USAGE));
+        }
 
         const char *path = argv[1];
 
@@ -59,7 +64,7 @@ int main(int argc, char *argv[])
         size_t file_sz = (size_t)stat_buf.st_size;
         char *buf = malloc(file_sz + 1);
         if (!buf) {
-                fprintf(stderr, "Allocation failed. Unable to alloc %zu bytes.", file_sz);
+                fprintf(stderr, "Allocation failed. Unable to alloc %zu bytes\n", file_sz);
                 exit_status = ERR(OOM);
                 goto cleanup_file;
         }
@@ -68,7 +73,8 @@ int main(int argc, char *argv[])
         size_t read_sz = fread(buf, 1, file_sz, fp);
         if (read_sz < file_sz) {
                 if (ferror(fp)) {
-                        fprintf(stderr, "Error occured while reading file!\n%s\n", strerror(errno));
+                        fprintf(stderr, "Error occurred while reading file!\n%s\n",
+                                strerror(errno));
                         exit_status = ERR(ENV);
                 } else if (feof(fp)) {
                         fprintf(stderr, "Unexpected EOF encountered!\nExpected %zu bytes got %zu\n",

@@ -34,13 +34,13 @@
 #define XUSAGE X(ERR(USAGE), ESTR(USAGE), 2)
 
 // Produce X macros for exit codes with derived values Example:
-//     XERR(NOOP) => X($PREFIX$ERR_NOOP, "$PREFIX$NOOP")
+//     XERR(NOOP) => X($PREFIX$ERR_NOOP, "$PREFIX$ERR_NOOP")
 // Read `$PREFIX$` as whatever PREFIX expands to
 #define XERR(E) X(ERR(E), ESTR(E))
 
 // Generates the X macros for the exit codes. The exit codes are:
-//     SUCCESS: exited succeessfully or on expected path
-//     USAGE: kramac invoked incorectly e.g., with an invalid option
+//     SUCCESS: exited successfully or on expected path
+//     USAGE: kramac invoked incorrectly e.g., with an invalid option
 //     INPUT: bad input to program e.g., providing a non-existent file
 //     OOM: allocation failure
 //     ENV: machine/environment failure e.g., could not `stat` file
