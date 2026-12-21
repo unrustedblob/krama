@@ -1,7 +1,9 @@
 #include "exit_codes.h"
 
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "fatal.h"
 
@@ -48,6 +50,13 @@ static const char *exit_codes_tostr_(enum KRMExitStatus e);
 #define X(CODES, ...) printf("%d %s\n", CODES, exit_codes_tostr_(CODES));
         EXIT_CODES
 #undef X
+
+        // The test harness depends on this output being correct. A quiet fail to
+        // write leads to an incorrect map there so checking for issues
+        fflush(stdout);
+        FATAL((ferror(stdout) != 0), FATAL_PATH_EXIT, ERR(ENV), "Error %d: %s\n", errno,
+              strerror(errno));
+
         exit(KRM_EXIT_SUCCESS);
 }
 
