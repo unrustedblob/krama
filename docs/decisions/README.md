@@ -106,6 +106,7 @@ How Krama is decided (D-049). Grown only as milestones earn entries.
 | D-079 | The harness reads its exit-code map only from `kramac --dump-exit-codes` | Decided | 29 |
 | D-080 | `fatal` is removed; failures are written in place | Decided | 29 |
 | D-081 | Every macro in a header carries the prefix `KRAMA_` | Decided | 29 |
+| D-082 | Every exit class's value fits in an exit status | Decided | 30 |
 
 **Status values:** `Decided` · `Deferred` · `Superseded by D-###` · `Clobbered by D-###` · `Reopened`
 
